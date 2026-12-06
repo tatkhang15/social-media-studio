@@ -9,7 +9,7 @@
 [![Themes](https://img.shields.io/badge/Themes-30%20Dark%20%26%20Light-a855f7?style=for-the-badge)](#-tính-năng-nổi-bật)
 [![AI Engine](https://img.shields.io/badge/AI%20Karaoke-Whisper.cpp%20%2B%20FFmpeg-22c55e?style=for-the-badge)](#-studio-ai-karaoke--tự-tạo-phụ-đề)
 
-[⬇ Tải ngay Android APK](https://github.com/tatkhang15/social-media-studio/releases/download/latest/SocialMediaStudio.apk) • [📦 Trang phát hành (Releases)](https://github.com/tatkhang15/social-media-studio/releases/tag/latest) • [📖 Hướng dẫn sử dụng](#-hướng-dẫn-cài-đặt--sử-dụng)
+[⬇ Tải ngay Windows EXE](https://github.com/tatkhang15/social-media-studio/releases/download/latest/SocialMediaStudio.exe) • [⬇ Tải ngay Android APK](https://github.com/tatkhang15/social-media-studio/releases/download/latest/SocialMediaStudio.apk) • [📦 Trang phát hành (Releases)](https://github.com/tatkhang15/social-media-studio/releases/tag/latest) • [📖 Hướng dẫn sử dụng](#-hướng-dẫn-cài-đặt--sử-dụng)
 
 </div>
 
@@ -38,12 +38,20 @@
 - **Đồng bộ tiếng – hình chuẩn xác & mượt GPU:** Tự động khớp mốc *keyframe* khi cắt tải và ưu tiên codec **H.264 (`avc1`)** (≤ 1080p) / **VP9** (2K/4K) để giải mã mượt bằng GPU, tránh trễ hình.
 - **Tải hàng loạt nhiều link (`Nhiều link`):** Dán nhiều đường dẫn (mỗi dòng 1 link, trộn tự do 8 nền tảng) để đưa vào hàng đợi cùng lúc.
 - **Tải phụ đề (`.srt` / `.vtt`):** Tải riêng hoặc tải kèm video theo ngôn ngữ (`vi`, `en`, `vi,en`), có trình đọc phụ đề ngay trong ứng dụng.
+- **♻️ Bảo vệ chống tải trùng thông minh (PC & Android):** Ghi nhớ lịch sử tải và kiểm tra file còn tồn tại trong thư viện để cảnh báo ngay khi dán lại link đã tải (cho phép mở nhanh file cũ hoặc bấm **Vẫn tải lại**).
+- **🍪 Hỗ trợ Cookies trình duyệt & `cookies.txt` (PC):** Cho phép chọn trực tiếp trình duyệt (*Firefox, Chrome, Edge, Brave, Opera*) hoặc dán/tải file Netscape `cookies.txt` để tải video cần đăng nhập / giới hạn tuổi.
 
-### 🎤 Studio AI Karaoke & Tự tạo Phụ đề *(Windows)*
+### 🎧 Trình phát nhạc MP3 ngoại tuyến liên tục *(Windows & Android)*
+- Thanh Mini Music Player nổi gọn ở đáy màn hình với nút **Phát tất cả MP3**, tự động chuyển bài liên tiếp không cần bấm mở từng file.
+- Đầy đủ nút điều khiển **Trước / Phát-Dừng / Tiếp**, **Phát ngẫu nhiên (Shuffle)**, **Lặp danh sách / Lặp 1 bài**, và **thanh tua thời gian mượt mà**.
+
+### 🎤 Studio AI Karaoke, Tách Beat & Tự tạo Phụ đề *(Windows)*
+- **Tách giọng ca sĩ tạo nhạc Beat Karaoke 3 băng tần (`Vocal Remover`):** Triệt giọng hát ở dải trung tâm trong khi giữ nguyên bass (< 180 Hz) & treble (> 4 kHz), biến MV thường thành video Karaoke Beat thực thụ.
+- **Chế độ `Chỉ tách giọng thành Beat` (dành riêng cho video đã có sẵn lời Karaoke):** Không vẽ thêm chữ đè lên hình, giữ nguyên luồng video gốc (`-c:v copy`) để xuất nhanh gấp 5 lần.
+- **Tự phát hiện & nạp lời phụ đề `.srt`/`.vtt` có sẵn (0 giây):** Tự khớp các file phụ đề trong `downloads/subtitles/` để nạp thẳng vào trình chỉnh sửa lời mà không cần chờ AI nghe lại.
 - **Nhận diện giọng nói & lời bài hát bằng AI cục bộ (`whisper.cpp`):** Tự nghe và căn mốc thời gian chính xác tới **từng chữ** (hỗ trợ Tiếng Việt, Tiếng Anh, Nhật, Hàn, Trung hoặc Tự động — mô hình `Tiny`, `Base`, `Small`).
-- **Chế độ bài hát:** Lọc tăng cường dải tần giọng hát khi AI nghe nhạc nền lớn (âm thanh gốc trong video xuất ra vẫn giữ nguyên bản 100%).
 - **Chạy màu chữ Karaoke từng từ như KTV (`\kf`):**
-  - 3 hiệu ứng: **Quét màu mượt từng chữ (`\kf`)**, **Đổi màu nổi bật từng chữ (`\k`)**, hoặc **Phụ đề thường đè cứng**.
+  - 4 chế độ: **Quét màu mượt từng chữ (`\kf`)**, **Đổi màu nổi bật từng chữ (`\k`)**, **Phụ đề thường đè cứng**, hoặc **Chỉ tách giọng thành Beat**.
   - 6 preset màu 1 chạm (*KTV Vàng, Neon Hồng, Cyber Xanh, Xanh Lá, Tím MV, Cam Hoàng Hôn*) + chọn màu tự do, cỡ chữ, vị trí (*Dưới / Giữa / Trên*), khung **xem trước chạy màu trực tiếp**.
   - Hỗ trợ cả **1-Click xuất ngay** lẫn **2 bước cho phép sửa chính tả lời trước khi ghép** + tự lưu kèm file `.srt`.
 
@@ -71,9 +79,12 @@
 | Tải hàng loạt nhiều link (`Batch Download`) | ✅ | ✅ |
 | Tải phụ đề `.srt` / `.vtt` & Lưu Thumbnail HD | ✅ | ✅ |
 | Cắt video / tách MP3 / xuất ảnh động GIF (≤ 30s) | ✅ | ✅ |
+| Trình phát nhạc MP3 ngoại tuyến liên tục (Shuffle / Repeat) | ✅ | ✅ |
+| Bảo vệ chống tải trùng tự động (Lịch sử thông minh) | ✅ | ✅ |
 | 30 bộ giao diện màu sắc (Dark & Light) | ✅ | ✅ |
 | Tự kiểm tra & cập nhật 24/7 từ Cloud + cập nhật `yt-dlp` | ✅ | ✅ |
-| Studio AI Karaoke chạy màu từng chữ & Tự tạo phụ đề AI (`whisper.cpp`) | ✅ | — *(gửi file sang ĐT qua QR)* |
+| Studio AI Karaoke, Tách giọng thành Beat & Nạp `.srt` có sẵn | ✅ | — *(gửi file sang ĐT qua QR)* |
+| Cookies trình duyệt / `cookies.txt` (tải video cần đăng nhập) | ✅ | — |
 | Chuyển file nhanh PC → Điện thoại bằng mã QR | ✅ | — |
 | Nhận link trực tiếp từ menu **Chia sẻ (Share)** của YouTube/TikTok/FB | — | ✅ |
 
@@ -102,7 +113,7 @@
 3. Từ các phiên bản sau, ứng dụng sẽ **tự thông báo mỗi khi có bản mới** ngay trong app để bạn bấm cập nhật 1 chạm mà không cần tải thủ công nữa.
 
 ### 💻 Trên Windows (Portable `.exe`)
-1. Chạy file `SocialMediaStudio.exe` (không cần cài Python hay môi trường phát triển).
+1. Tải trực tiếp: **[SocialMediaStudio.exe](https://github.com/tatkhang15/social-media-studio/releases/download/latest/SocialMediaStudio.exe)** và mở chạy ngay (không cần cài Python hay môi trường phát triển).
 2. Nếu chạy lần đầu trên máy mới chưa có FFmpeg, app sẽ **tự động tải FFmpeg portable** vào thư mục `bin/`.
 3. Đóng gói lại file `.exe` từ mã nguồn (nếu cần): chạy `build_exe.bat`.
 
