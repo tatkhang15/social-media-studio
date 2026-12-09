@@ -1,0 +1,34 @@
+# Python & Virtualenv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build outputs & Release binaries (EXE/APK are hosted on GitHub Releases)
+build/
+dist/
+*.log
+SocialMediaStudio.exe
+SocialMediaStudio.apk
+
+# Runtime data, binaries, downloads & personal cookies
+bin/
+data/
+downloads/
+*.bak
+*.tmp
+
+# Android Studio / Gradle local artifacts
+android_app/.gradle/
+android_app/.kotlin/
+android_app/.idea/
+android_app/build/
+android_app/app/build/
+android_app/local.properties
+*.iml
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

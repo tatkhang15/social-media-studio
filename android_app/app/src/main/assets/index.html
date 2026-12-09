@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Social Media Studio</title>
+  <style>
+    :root {
+      --bg: #0d1017;
+      --surface: #161b26;
+      --surface-2: #1f2636;
+      --surface-3: #283146;
+      --border: #2c354a;
+      --text: #f1f4fa;
+      --muted: #98a4bc;
+      --accent: #ff3b5c;
+      --accent-soft: rgba(255, 59, 92, 0.16);
+      --brand-grad: linear-gradient(135deg, #ff3b5c, #ff7043);
+      --track-bg: #0c0f16;
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --blue-soft: rgba(59, 130, 246, 0.17);
+      --purple-soft: rgba(168, 85, 247, 0.18);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --red-soft: rgba(239, 68, 68, 0.18);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: system-ui, -apple-system, "Roboto", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.light-theme .btn-success { color: #15803d; }
+    body.light-theme .btn-amber { color: #b45309; }
+    body.light-theme .btn-purple { color: #7e22ce; }
+    body.light-theme .btn-danger { color: #b91c1c; }
+    body.light-theme .badge-mp4 { color: #1d4ed8; }
+    body.light-theme .badge-mp3 { color: #be123c; }
+    body.light-theme .badge-thumb { color: #7e22ce; }
+    body.light-theme .badge-sub { color: #0f766e; }
+    body.light-theme .badge-done { color: #15803d; }
+    body.light-theme .badge-active { color: #b45309; }
+    body.light-theme .badge-err { color: #b91c1c; }
+    body.light-theme .badge-time { color: #1d4ed8; }
+    body.light-theme .banner.info { color: #166534; }
+    body.light-theme .banner.error { color: #991b1b; }
+    body.light-theme .dup-banner { color: #92400e; }
+    body.light-theme .sub-viewer { background: #f1f5f9; color: #0f172a; }
+    body.light-theme .nav-btn.active { color: var(--accent); }
+    body.light-theme .plat-chip.active { color: var(--accent); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; overflow: hidden; }
+    .brand > div:last-child { min-width: 0; flex: 1; overflow: hidden; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
+      background: var(--brand-grad); color: #fff;
+      display: grid; place-items: center; font-weight: 700; font-size: 15px;
+      box-shadow: 0 4px 12px var(--accent-soft);
+    }
+    .brand h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand p { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px rgba(34,197,94,0.65); }
+    .dot.warn { background: var(--amber); box-shadow: 0 0 8px rgba(245,158,11,0.6); }
+
+    main { padding: 12px 13px; max-width: 680px; margin: 0 auto; }
+    .page { display: none; }
+    .page.active { display: block; animation: fadeIn 0.16s ease-out; }
+    @keyframes fadeIn { from { opacity: 0.4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.16);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .plat-strip {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 11px;
+      padding-bottom: 2px;
+    }
+    .plat-strip::-webkit-scrollbar { display: none; }
+    .plat-chip {
+      font-size: 11px; font-weight: 600; padding: 4px 10px;
+      border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      white-space: nowrap; flex-shrink: 0; transition: all 0.18s ease;
+    }
+    .plat-chip.active { color: #fff; border-color: var(--accent); background: var(--accent-soft); }
+
+    .url-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 4px 5px 4px 12px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .url-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .url-box input[type="url"] {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      padding: 8px 0;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+    }
+    .url-clear-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 8px;
+      background: var(--surface-3);
+      color: var(--muted);
+      font-size: 12px;
+      flex-shrink: 0;
+      display: none;
+    }
+    .url-clear-btn.visible { display: inline-flex; }
+    .url-paste-btn {
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 9px;
+      background: var(--surface-3);
+      color: var(--text);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .quick-actions button {
+      padding: 9px 6px;
+      font-size: 12.5px;
+      border-radius: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    input[type="url"], input[type="text"], select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+    button {
+      font-family: inherit;
+      border: none;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 10px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.5; }
+    .btn-primary {
+      background: var(--brand-grad);
+      color: #fff;
+      box-shadow: 0 6px 18px var(--accent-soft);
+    }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-purple { background: var(--purple-soft); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
+    .btn-success { background: var(--green-soft); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+    .btn-amber { background: var(--amber-soft); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+    .btn-danger { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 9px; }
+    .btn-block { width: 100%; padding: 13px 16px; font-size: 15px; font-weight: 700; border-radius: 13px; margin-top: 12px; }
+    .flex-1 { flex: 1; }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .segmented button { background: transparent; color: var(--muted); padding: 9px 8px; border-radius: 9px; font-size: 13.5px; }
+    .segmented button.active { background: var(--brand-grad); color: #fff; box-shadow: 0 3px 10px var(--accent-soft); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+    .field-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; display: block; }
+
+    .adv-toggle {
+      width: 100%;
+      margin-top: 11px;
+      padding: 9px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .adv-toggle.has-active {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .adv-chevron { transition: transform 0.2s ease; font-size: 11px; }
+    .adv-toggle.open .adv-chevron { transform: rotate(180deg); }
+    .adv-panel {
+      display: none;
+      margin-top: 8px;
+      padding: 11px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .adv-panel.open { display: block; }
+    .adv-panel input[type="text"], .adv-panel select {
+      background: var(--surface);
+      padding: 9px 11px;
+      font-size: 13.5px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      margin-top: 10px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 38px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+      order: 2;
+    }
+    .check-row input[type="checkbox"]::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.18s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    }
+    .check-row input[type="checkbox"]:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .check-row input[type="checkbox"]:checked::after {
+      transform: translateX(16px);
+    }
+
+    .banner {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 12.8px; display: none;
+    }
+    .banner.error { background: var(--red-soft); border: 1px solid rgba(239,68,68,0.35); color: #fecaca; }
+    .banner.info { background: var(--green-soft); border: 1px solid rgba(34,197,94,0.35); color: #bbf7d0; }
+
+    .preview-card {
+      margin-top: 12px; display: none; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px;
+    }
+    .preview-card.visible { display: block; }
+    .preview-thumb { width: 100%; aspect-ratio: 16/9; border-radius: 8px; object-fit: cover; background: #000; margin-bottom: 8px; }
+    .preview-card h3 { font-size: 14px; margin-bottom: 4px; }
+    .preview-sub { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+    .list-box {
+      margin-top: 12px; display: none; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px;
+    }
+    .list-box.visible { display: block; }
+    .scroll-items { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+
+    .item-row {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px;
+    }
+    .item-top { display: flex; align-items: flex-start; gap: 8px; }
+    .item-top input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); margin-top: 2px; flex-shrink: 0; }
+    .item-name { font-size: 13px; font-weight: 600; word-break: break-word; flex: 1; }
+    .item-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+
+    .badge {
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; text-transform: uppercase;
+    }
+    .badge-mp4 { background: var(--blue-soft); color: #93c5fd; }
+    .badge-mp3 { background: var(--accent-soft); color: #fda4af; }
+    .badge-thumb { background: var(--purple-soft); color: #d8b4fe; }
+    .badge-sub { background: rgba(20, 184, 166, 0.18); color: #5eead4; }
+    .badge-done { background: var(--green-soft); color: #86efac; }
+    .badge-active { background: var(--amber-soft); color: #fcd34d; }
+    .badge-err { background: var(--red-soft); color: #fca5a5; }
+    .badge-time { font-family: monospace; background: var(--blue-soft); color: #93c5fd; text-transform: none; }
+
+    .progress-track { width: 100%; height: 7px; background: var(--track-bg); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .progress-fill { height: 100%; background: var(--brand-grad); border-radius: 999px; transition: width 0.25s; }
+    .progress-fill.done { background: var(--green); }
+    .progress-fill.paused { background: var(--amber); }
+
+    .tabs-bar {
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+      -webkit-overflow-scrolling: touch; padding-bottom: 2px; margin-bottom: 10px;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-pill {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 12px; font-size: 12px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+    }
+    .tab-pill.active { background: var(--brand-grad); border-color: transparent; color: #fff; box-shadow: 0 3px 10px var(--accent-soft); }
+
+    .thumb-mini { width: 64px; height: 42px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+    .empty { text-align: center; padding: 28px 10px; color: var(--muted); font-size: 13px; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
+      padding: 6px 10px 8px;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.24);
+    }
+    .nav-btn {
+      background: transparent; color: var(--muted);
+      flex-direction: column; gap: 2px; padding: 6px 4px; font-size: 11.5px; border-radius: 12px;
+    }
+    .nav-btn.active { color: #fff; background: var(--accent-soft); font-weight: 700; }
+    .nav-ico { font-size: 17px; line-height: 1.1; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.8);
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 15px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+    }
+    .modal video, .modal audio, .modal img.full { width: 100%; border-radius: 10px; background: #000; max-height: 45vh; object-fit: contain; }
+    .batch-textarea {
+      width: 100%; min-height: 92px; resize: vertical;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 9px 10px; font-size: 13px;
+      font-family: ui-monospace, monospace; outline: none;
+    }
+    .batch-textarea:focus { border-color: var(--accent); }
+    .sub-viewer {
+      background: #0c0f16; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; color: #dbeafe; font-family: ui-monospace, monospace;
+      font-size: 12px; line-height: 1.5; max-height: 50vh; overflow: auto;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .theme-card {
+      background: var(--surface-2); border: 2px solid var(--border); border-radius: 10px;
+      padding: 8px 9px; display: flex; flex-direction: column; gap: 5px; text-align: left;
+    }
+    .theme-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .theme-swatches { display: flex; gap: 4px; }
+    .theme-swatch { width: 20px; height: 20px; border-radius: 5px; border: 1px solid rgba(128,128,128,0.3); }
+    .theme-name { font-size: 12px; font-weight: 700; color: var(--text); }
+    .theme-tag { font-size: 10px; color: var(--muted); }
+
+    body.has-mp3-player main { padding-bottom: 185px; }
+    .dup-banner {
+      display: none; margin-top: 10px; padding: 10px 11px; border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.48); background: rgba(245, 158, 11, 0.14);
+      color: #fde68a; font-size: 12.5px; line-height: 1.45;
+    }
+    .dup-banner.visible { display: block; }
+    .mp3-bar {
+      position: fixed; left: 8px; right: 8px; bottom: 68px; z-index: 45;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 9px 11px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      display: none; flex-direction: column; gap: 6px;
+    }
+    .mp3-bar.visible { display: flex; }
+    .mp3-top { display: flex; align-items: center; gap: 8px; }
+    .mp3-disc {
+      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      background: var(--brand-grad); display: grid; place-items: center; font-size: 14px;
+    }
+    .mp3-disc.spinning { animation: mp3Spin 5s linear infinite; }
+    @keyframes mp3Spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .mp3-title { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mp3-sub { font-size: 10.5px; color: var(--muted); }
+    .mp3-ctrls { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+    .mp3-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 5px 9px; font-size: 13px;
+    }
+    .mp3-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .mp3-btn.play-main { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; min-width: 38px; }
+    .mp3-seek { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--muted); }
+    .mp3-seek input[type="range"] { flex: 1; accent-color: var(--accent); height: 4px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">▶</div>
+      <div>
+        <h1>Social Media Studio</h1>
+        <p>8 MXH • Video • MP3 • GIF</p>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+      <button class="btn-secondary btn-sm" id="openThemeBtn" type="button" style="padding:5px 8px;">🎨</button>
+      <span class="status-pill" id="healthPill">
+        <span class="dot warn" id="healthDot"></span>
+        <span id="healthText">Khởi tạo...</span>
+      </span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Automatic Update Notification Banner (PC APK / PC UI Hot-Update / yt-dlp) -->
+    <div class="card" id="updatePromptBanner" style="display:none; border-color: rgba(34, 197, 94, 0.45); background: linear-gradient(135deg, rgba(20, 48, 36, 0.94), rgba(22, 27, 38, 0.96));">
+      <div style="font-size:13.5px; font-weight:700; color:#86efac;" id="updatePromptTitle">✨ Có bản cập nhật mới!</div>
+      <div style="font-size:12.5px; color:var(--text); margin-top:4px;" id="updatePromptDesc"></div>
+      <div id="otaProgressWrap" style="display:none; margin-top:8px;">
+        <div class="progress-track"><div class="progress-fill" id="otaProgressFill" style="width:0%"></div></div>
+        <div style="font-size:11.5px; color:var(--muted);" id="otaProgressMsg"></div>
+      </div>
+      <div class="btn-row" style="margin-top:9px;">
+        <button class="btn-primary btn-sm flex-1" id="updatePromptAcceptBtn">⬇ Cập nhật ngay</button>
+        <button class="btn-success btn-sm" id="otaInstallBtn" style="display:none;">📦 Mở trình cài đặt</button>
+        <button class="btn-secondary btn-sm" id="updatePromptLaterBtn">Để sau</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: DOWNLOAD -->
+    <section class="page active" id="page-download">
+      <div class="card">
+        <div class="plat-strip" id="platformStrip">
+          <span class="plat-chip" data-plat="youtube">▶ YouTube</span>
+          <span class="plat-chip" data-plat="facebook">📘 FB</span>
+          <span class="plat-chip" data-plat="twitter">𝕏 X</span>
+          <span class="plat-chip" data-plat="instagram">📸 IG</span>
+          <span class="plat-chip" data-plat="tiktok">♪ TikTok</span>
+          <span class="plat-chip" data-plat="threads">@ Threads</span>
+          <span class="plat-chip" data-plat="reddit">🔴 Reddit</span>
+          <span class="plat-chip" data-plat="gif">🎞 GIF</span>
+        </div>
+
+        <div class="url-box">
+          <input type="url" id="urlInput" placeholder="Dán link video hoặc Playlist..." autocomplete="off" />
+          <button type="button" class="url-clear-btn" id="clearUrlBtn" title="Xóa link">✕</button>
+          <button type="button" class="url-paste-btn" id="pasteBtn">📋 Dán</button>
+        </div>
+
+        <div class="quick-actions">
+          <button class="btn-secondary" id="inspectBtn" type="button">🔍 Kiểm tra</button>
+          <button class="btn-secondary" id="toggleBatchBtn" type="button">📑 Nhiều link</button>
+          <button class="btn-purple" id="thumbQuickBtn" type="button">🖼 Ảnh bìa</button>
+        </div>
+
+        <div class="list-box" id="batchBox" style="border-color: rgba(59,130,246,0.4);">
+          <div style="font-size:12.5px; font-weight:700; color:#93c5fd; margin-bottom:6px;">
+            📑 Dán nhiều link (mỗi dòng 1 link — trộn nhiều nền tảng)
+          </div>
+          <textarea id="batchUrlsInput" class="batch-textarea" placeholder="https://youtu.be/...&#10;https://www.tiktok.com/...&#10;https://www.reddit.com/..."></textarea>
+          <div style="font-size:11.5px; color:var(--muted); margin-top:6px;" id="batchLinkCount">Đã nhận diện 0 đường dẫn hợp lệ</div>
+          <div class="btn-row" style="margin-top:6px;">
+            <button class="btn-secondary btn-sm" id="batchPasteBtn">📋 Dán thêm</button>
+            <button class="btn-secondary btn-sm" id="batchClearBtn">Xóa</button>
+            <button class="btn-primary btn-sm flex-1" id="batchDownloadBtn" disabled>⬇ Tải hàng loạt (0)</button>
+          </div>
+        </div>
+
+        <div class="banner error" id="errorBanner"></div>
+        <div class="banner info" id="infoBanner"></div>
+        <div class="dup-banner" id="dupBanner"></div>
+
+        <!-- Preview Card -->
+        <div class="preview-card" id="previewCard">
+          <img id="previewThumb" class="preview-thumb" alt="Thumbnail" />
+          <h3 id="previewTitle"></h3>
+          <div class="preview-sub" id="previewSub"></div>
+          <div class="btn-row" style="margin-top:6px;">
+            <button class="btn-purple btn-sm" id="previewThumbBtn">🖼 Lưu Thumbnail</button>
+            <button class="btn-secondary btn-sm" id="previewSubBtn">💬 Tải phụ đề (.srt)</button>
+            <button class="btn-secondary btn-sm" id="scanCommentsBtn" style="display:none;">💬 Mốc bình luận</button>
+            <button class="btn-success btn-sm" id="scanPlaylistBtn" style="display:none;">📋 Quét cả Playlist</button>
+          </div>
+        </div>
+
+        <!-- Playlist Box -->
+        <div class="list-box" id="playlistBox">
+          <div class="card-title" style="margin-bottom:6px;">
+            <span>📋 <span id="playlistTitle"></span> (<span id="playlistCount">0</span>)</span>
+          </div>
+          <label class="check-row" style="margin-top:0; margin-bottom:8px; font-size:12px;">
+            <span>Gom vào thư mục riêng theo tên Playlist</span>
+            <input type="checkbox" id="playlistSubfolderOpt" checked />
+          </label>
+          <input type="text" id="playlistFilterInput" placeholder="Lọc tên video trong playlist..." style="padding:8px 10px; font-size:13px;" />
+          <div class="btn-row">
+            <button class="btn-secondary btn-sm" id="selAllPlBtn">Chọn hết</button>
+            <button class="btn-secondary btn-sm" id="clrPlBtn">Bỏ chọn</button>
+            <button class="btn-primary btn-sm flex-1" id="dlPlBtn" disabled>⬇ Tải đã chọn (0)</button>
+          </div>
+          <div class="scroll-items" id="playlistList"></div>
+        </div>
+
+        <!-- Chapters Box -->
+        <div class="list-box" id="chaptersBox">
+          <div class="card-title" style="margin-bottom:6px;">
+            <span>📑 Mốc thời gian (<span id="chaptersCount">0</span>)</span>
+            <span class="badge badge-mp4" id="chaptersSource"></span>
+          </div>
+          <div class="btn-row" style="margin-top:4px;">
+            <button class="btn-secondary btn-sm" id="selAllChBtn">Chọn hết</button>
+            <button class="btn-secondary btn-sm" id="clrChBtn">Bỏ chọn</button>
+            <button class="btn-primary btn-sm flex-1" id="dlChBtn" disabled>✂ Tải đoạn chọn (0)</button>
+          </div>
+          <div class="scroll-items" id="chaptersList"></div>
+        </div>
+      </div>
+
+      <!-- Format & Options Card -->
+      <div class="card">
+        <div class="segmented">
+          <button id="modeMp4" class="active" type="button">🎬 MP4 (Video)</button>
+          <button id="modeMp3" type="button">🎵 MP3 (Nhạc)</button>
+        </div>
+
+        <label class="field-lbl">Chất lượng tải xuống</label>
+        <select id="qualitySelect"></select>
+
+        <button type="button" class="adv-toggle" id="advToggleBtn">
+          <span id="advToggleSummary">⚙️ Tùy chọn nâng cao (Cắt đoạn • Ảnh bìa • Phụ đề)</span>
+          <span class="adv-chevron">▼</span>
+        </button>
+
+        <div class="adv-panel" id="advPanel">
+          <div class="grid-2" style="margin-top:0;">
+            <div>
+              <label class="field-lbl">✂ Cắt từ (tùy chọn)</label>
+              <input type="text" id="dlStartTime" placeholder="00:00" />
+            </div>
+            <div>
+              <label class="field-lbl">Đến (tùy chọn)</label>
+              <input type="text" id="dlEndTime" placeholder="01:30" />
+            </div>
+          </div>
+
+          <label class="check-row">
+            <span>🖼 Lưu kèm ảnh bìa (Thumbnail)</span>
+            <input type="checkbox" id="saveThumbOpt" />
+          </label>
+          <label class="check-row" id="embedThumbWrap" style="display:none;">
+            <span>🎵 Nhúng ảnh bìa vào file MP3</span>
+            <input type="checkbox" id="embedThumbOpt" checked />
+          </label>
+
+          <div style="margin-top:10px;">
+            <label class="field-lbl">💬 Tải kèm phụ đề (.srt)</label>
+            <select id="subtitleLangSelect">
+              <option value="">Không tải phụ đề</option>
+              <option value="vi">Tiếng Việt (vi)</option>
+              <option value="en">Tiếng Anh (en)</option>
+              <option value="vi,en">Việt + Anh (vi,en)</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-block" id="downloadBtn" type="button">⬇ Tải xuống ngay</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUEUE / PROGRESS -->
+    <section class="page" id="page-jobs">
+      <div class="card">
+        <div class="card-title">
+          <span>Tiến trình tải</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-success btn-sm" id="resumeAllBtn" style="display:none;">🔄 Tiếp tục hết</button>
+            <button class="btn-secondary btn-sm" id="clearDoneBtn" style="display:none;">🧹 Dọn xong (<span id="doneCnt">0</span>)</button>
+          </div>
+        </div>
+        <label class="check-row" style="margin-top:0; margin-bottom:10px; font-size:12.5px;">
+          <span>Tự động tải tiếp nếu bị rớt mạng / đóng app</span>
+          <input type="checkbox" id="autoResumeToggle" checked />
+        </label>
+        <div id="jobList" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="empty">Chưa có tác vụ tải nào.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:6px;">
+          <span>☁️ Tự động cập nhật 24/7 (Cloud)</span>
+          <button class="btn-success btn-sm" id="checkAllUpdatesBtn">🔍 Kiểm tra ngay</button>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+          Tự động kiểm tra &amp; tải cập nhật trực tiếp từ Cloud <strong>24/7 (dù PC đã tắt, không cần ghép đôi hay chung Wi-Fi)</strong>.
+        </p>
+        <div style="display:none;">
+          <input type="url" id="pcOtaUrlInput" />
+          <button id="savePcOtaBtn"></button>
+        </div>
+        <div class="btn-row" style="margin-top:4px; margin-bottom:8px;">
+          <button class="btn-secondary btn-sm flex-1" id="updateYtdlpBtn">🔄 Cập nhật yt-dlp thủ công</button>
+        </div>
+        <p style="font-size:12px; color:var(--muted);" id="updateYtdlpMsg">
+          File tải xong tự lưu vào <strong>Download/SocialMediaStudio/</strong> (phân sẵn Video / MP3 / GIF / Subtitles / Thumbnails).
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIBRARY -->
+    <section class="page" id="page-files">
+      <div class="card">
+        <div class="card-title">
+          <span>Thư viện đã phân loại</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-success btn-sm" id="playAllMp3Btn" style="display:none;">🎧 Phát hết MP3</button>
+            <button class="btn-secondary btn-sm" id="refreshFilesBtn">↻ Làm mới</button>
+          </div>
+        </div>
+
+        <div class="tabs-bar" id="catTabs">
+          <button class="tab-pill active" data-cat="all">Tất cả (<span id="cntAll">0</span>)</button>
+          <button class="tab-pill" data-cat="video">🎬 Video (<span id="cntVideo">0</span>)</button>
+          <button class="tab-pill" data-cat="mp3">🎵 MP3 (<span id="cntMp3">0</span>)</button>
+          <button class="tab-pill" data-cat="gif">🎞 GIF (<span id="cntGif">0</span>)</button>
+          <button class="tab-pill" data-cat="subtitles">💬 Phụ đề (<span id="cntSub">0</span>)</button>
+          <button class="tab-pill" data-cat="thumbnails">🖼 Ảnh (<span id="cntThumb">0</span>)</button>
+        </div>
+
+        <input type="text" id="searchInput" placeholder="Tìm theo tên file..." style="margin-bottom:10px; padding:9px 11px;" />
+
+        <div id="fileList" style="display:flex; flex-direction:column; gap:9px;">
+          <div class="empty">Chưa có file nào.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Continuous Offline MP3 Mini Player -->
+  <div class="mp3-bar" id="mp3PlayerBar">
+    <audio id="mp3AudioEl"></audio>
+    <div class="mp3-top">
+      <div class="mp3-disc" id="mp3Disc">🎵</div>
+      <div style="flex:1; min-width:0;">
+        <div class="mp3-title" id="mp3TrackTitle">Chưa chọn bài hát</div>
+        <div class="mp3-sub" id="mp3TrackSub">Trình phát nhạc MP3 liên tục</div>
+      </div>
+      <button class="mp3-btn" id="mp3CloseBtn" type="button">✕</button>
+    </div>
+    <div class="mp3-seek">
+      <span id="mp3CurTime">00:00</span>
+      <input type="range" id="mp3SeekBar" min="0" max="100" value="0" step="0.1" />
+      <span id="mp3DurTime">00:00</span>
+    </div>
+    <div class="mp3-ctrls">
+      <button class="mp3-btn" id="mp3ShuffleBtn" type="button">🔀</button>
+      <button class="mp3-btn" id="mp3PrevBtn" type="button">⏮</button>
+      <button class="mp3-btn play-main" id="mp3PlayPauseBtn" type="button">▶</button>
+      <button class="mp3-btn" id="mp3NextBtn" type="button">⏭</button>
+      <button class="mp3-btn active" id="mp3RepeatBtn" type="button">🔁</button>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="download"><span class="nav-ico">⬇</span><span>Tải xuống</span></button>
+    <button class="nav-btn" data-page="jobs"><span class="nav-ico">⏳</span><span>Tiến trình <span id="navJobsBadge"></span></span></button>
+    <button class="nav-btn" data-page="files"><span class="nav-ico">📁</span><span>Thư viện <span id="navFilesBadge"></span></span></button>
+  </nav>
+
+  <!-- Player Modal -->
+  <div class="modal-backdrop" id="playerModal">
+    <div class="modal">
+      <div class="card-title">
+        <span id="playerTitle" style="font-size:13.5px; word-break:break-word; flex:1;"></span>
+        <button class="btn-secondary btn-sm" id="closePlayerBtn">Đóng</button>
+      </div>
+      <div id="playerBody"></div>
+    </div>
+  </div>
+
+  <!-- 30 Themes Picker Modal -->
+  <div class="modal-backdrop" id="themeModal">
+    <div class="modal">
+      <div class="card-title">
+        <span>🎨 Chọn màu giao diện (30 Theme)</span>
+        <button class="btn-secondary btn-sm" id="closeThemeBtn">Đóng</button>
+      </div>
+      <div class="theme-grid" id="themeGrid"></div>
+    </div>
+  </div>
+
+  <!-- Trimmer Modal -->
+  <div class="modal-backdrop" id="trimModal">
+    <div class="modal">
+      <div class="card-title">
+        <span id="trimTitle" style="font-size:13.5px; word-break:break-word; flex:1;">✂ Cắt file</span>
+        <button class="btn-secondary btn-sm" id="closeTrimBtn">Đóng</button>
+      </div>
+      <div id="trimPlayerWrap"></div>
+      <div class="banner error" id="trimError"></div>
+      <div class="banner info" id="trimInfo"></div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div>
+          <label class="field-lbl">Bắt đầu</label>
+          <input type="text" id="trimStart" value="00:00" />
+          <button class="btn-secondary btn-sm" style="width:100%; margin-top:5px;" id="setStartNowBtn">⏱ Mốc hiện tại</button>
+        </div>
+        <div>
+          <label class="field-lbl">Kết thúc</label>
+          <input type="text" id="trimEnd" value="00:30" />
+          <button class="btn-secondary btn-sm" style="width:100%; margin-top:5px;" id="setEndNowBtn">⏱ Mốc hiện tại</button>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label class="field-lbl">Định dạng xuất</label>
+        <select id="trimOutputFormat"></select>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label class="field-lbl">Tên file mới (tùy chọn)</label>
+        <input type="text" id="trimOutputName" placeholder="Để trống để tự đặt tên" />
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="trimAccurate" />
+        Cắt chính xác từng khung hình (chậm hơn chút)
+      </label>
+
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn-secondary flex-1" id="previewCutBtn">▶ Phát thử</button>
+        <button class="btn-primary flex-1" id="doTrimBtn">✂ Cắt & Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      page: "download",
+      mediaType: "mp4",
+      resolutions: [1080, 720, 480, 360],
+      activeCat: "all",
+      chapters: [],
+      chaptersUrl: "",
+      playlist: null,
+      trimTarget: null,
+      pollTimer: null,
+      healthTimer: null,
+      stopPreviewFn: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+    }
+
+    function encPath(rel) {
+      return String(rel || "").split("/").map(encodeURIComponent).join("/");
+    }
+
+    function fmtSec(sec) {
+      const t = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+      const p = (n) => String(n).padStart(2, "0");
+      return h > 0 ? `${p(h)}:${p(m)}:${p(s)}` : `${p(m)}:${p(s)}`;
+    }
+
+    function parseSec(str) {
+      const s = (str || "").trim();
+      if (!s) return NaN;
+      if (/^\d+(\.\d+)?$/.test(s)) return Number(s);
+      const parts = s.split(":").map(Number);
+      if (parts.some(Number.isNaN)) return NaN;
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      return NaN;
+    }
+
+    function showBanner(type, msg) {
+      $("errorBanner").style.display = "none";
+      $("infoBanner").style.display = "none";
+      if ($("dupBanner")) {
+        $("dupBanner").classList.remove("visible");
+        $("dupBanner").innerHTML = "";
+      }
+      if (!msg) return;
+      const el = type === "error" ? $("errorBanner") : $("infoBanner");
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function showDuplicateWarning(existing) {
+      const box = $("dupBanner");
+      if (!box || !existing) return;
+      const ec = encodeURIComponent(existing.category || "video");
+      const rn = encodeURIComponent(existing.filename || "");
+      const ext = existing.category === "mp3" ? "mp3" : (existing.category === "gif" ? "gif" : "mp4");
+      const when = existing.downloaded_at ? ` (${existing.downloaded_at})` : "";
+      box.innerHTML = `
+        <div>♻️ <strong>Đã có sẵn trong thư viện:</strong> ${esc(existing.filename || existing.title || "")}${esc(when)}</div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn-secondary btn-sm flex-1" type="button" onclick="openPlay('${ec}','${rn}','${ext}')">▶ Mở file cũ</button>
+          <button class="btn-amber btn-sm flex-1" type="button" onclick="startDownload(true)">⬇ Vẫn tải lại</button>
+        </div>
+      `;
+      box.classList.add("visible");
+    }
+
+    function switchPage(page) {
+      state.page = page;
+      for (const el of document.querySelectorAll(".page")) {
+        el.classList.toggle("active", el.id === `page-${page}`);
+      }
+      for (const btn of document.querySelectorAll(".nav-btn")) {
+        btn.classList.toggle("active", btn.dataset.page === page);
+      }
+      if (page === "jobs") refreshJobs();
+      if (page === "files") refreshFiles();
+    }
+
+    function detectPlat(url) {
+      try {
+        const h = new URL(url.trim()).hostname.toLowerCase();
+        if (h.includes("youtube.com") || h === "youtu.be") return "youtube";
+        if (h === "x.com" || h.endsWith(".x.com") || h.includes("twitter.com")) return "twitter";
+        if (h.includes("instagram.com") || h.includes("instagr.am")) return "instagram";
+        if (h.includes("tiktok.com")) return "tiktok";
+        if (h.includes("threads.net") || h.includes("threads.com")) return "threads";
+        if (h.includes("reddit.com") || h === "redd.it" || h === "v.redd.it") return "reddit";
+        if (h.includes("facebook.com") || h === "fb.watch" || h === "www.fb.watch" || h === "fb.com" || h === "www.fb.com") return "facebook";
+        if (h.includes("tenor.com") || h.includes("giphy.com") || h === "gph.is" || url.trim().toLowerCase().endsWith(".gif")) return "gif";
+      } catch {}
+      return null;
+    }
+
+    function highlightPlat(p) {
+      for (const c of $("platformStrip").querySelectorAll(".plat-chip")) {
+        const on = Boolean(p) && c.dataset.plat === p;
+        c.classList.toggle("active", on);
+        if (on && c.scrollIntoView) {
+          try { c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch {}
+        }
+      }
+    }
+
+    function syncUrlClearBtn() {
+      const btn = $("clearUrlBtn");
+      if (btn) btn.classList.toggle("visible", $("urlInput").value.trim().length > 0);
+    }
+
+    function updateAdvSummary() {
+      const btn = $("advToggleBtn");
+      const lbl = $("advToggleSummary");
+      if (!btn || !lbl) return;
+      const tags = [];
+      const st = $("dlStartTime").value.trim();
+      const et = $("dlEndTime").value.trim();
+      if (st || et) tags.push(`✂ ${st || "00:00"}→${et || "cuối"}`);
+      if ($("saveThumbOpt").checked) tags.push("🖼 Ảnh bìa");
+      const sub = $("subtitleLangSelect").value;
+      if (sub) tags.push(`💬 Phụ đề (${sub})`);
+      btn.classList.toggle("has-active", tags.length > 0);
+      lbl.textContent = tags.length > 0
+        ? `⚙️ Đang bật: ${tags.join(" • ")}`
+        : "⚙️ Tùy chọn nâng cao (Cắt đoạn • Ảnh bìa • Phụ đề)";
+    }
+
+    function renderQuality() {
+      const sel = $("qualitySelect");
+      sel.innerHTML = "";
+      if (state.mediaType === "mp4") {
+        const b = document.createElement("option");
+        b.value = "best";
+        b.textContent = "Tốt nhất (Auto)";
+        sel.appendChild(b);
+        for (const h of state.resolutions) {
+          const o = document.createElement("option");
+          o.value = String(h);
+          o.textContent = h === 1080 ? "1080p HD (Nhanh & Nét)" : `${h}p`;
+          sel.appendChild(o);
+        }
+        $("embedThumbWrap").style.display = "none";
+      } else {
+        [["320","320 kbps (Cao nhất)"],["192","192 kbps (Tiêu chuẩn)"],["128","128 kbps (Nhẹ)"]].forEach(([v, l]) => {
+          const o = document.createElement("option"); o.value = v; o.textContent = l; sel.appendChild(o);
+        });
+        sel.value = "320";
+        $("embedThumbWrap").style.display = "flex";
+      }
+    }
+
+    function setMode(m) {
+      state.mediaType = m;
+      $("modeMp4").classList.toggle("active", m === "mp4");
+      $("modeMp3").classList.toggle("active", m === "mp3");
+      renderQuality();
+    }
+
+    let didAutoCheckUpdate = false;
+    let currentUpdateAction = ""; // "pc_apk" | "pc_ui" | "ytdlp"
+    let otaPollTimer = null;
+
+    async function checkHealth() {
+      try {
+        const res = await fetch(`/api/health?_t=${Date.now()}`, { cache: "no-store" });
+        const d = await res.json();
+        $("autoResumeToggle").checked = Boolean(d.auto_resume_on_start);
+        if (d.pc_ota_url && !$("pcOtaUrlInput").value) {
+          $("pcOtaUrlInput").value = d.pc_ota_url;
+        }
+        if (d.libs_ready) {
+          $("healthDot").className = "dot";
+          $("healthText").textContent = "Sẵn sàng";
+          if (!didAutoCheckUpdate) {
+            didAutoCheckUpdate = true;
+            setTimeout(() => checkUpdatesAuto(false), 1000);
+          }
+        } else {
+          $("healthDot").className = "dot warn";
+          $("healthText").textContent = d.libs_error ? "Lỗi thư viện" : "Khởi tạo...";
+          if (!d.libs_error) setTimeout(checkHealth, 1000);
+        }
+      } catch {
+        setTimeout(checkHealth, 1200);
+      }
+    }
+
+    async function checkUpdatesAuto(manual = false) {
+      const btn = $("checkAllUpdatesBtn");
+      if (manual) {
+        btn.disabled = true;
+        btn.textContent = "⏳ Đang quét...";
+      }
+      try {
+        const res = await fetch(`/api/check-update?_t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const d = await res.json();
+        if (d.pc_ota_url) $("pcOtaUrlInput").value = d.pc_ota_url;
+
+        const banner = $("updatePromptBanner");
+        $("otaProgressWrap").style.display = "none";
+        $("otaInstallBtn").style.display = "none";
+        $("updatePromptAcceptBtn").disabled = false;
+
+        if (d.pc_apk_update) {
+          currentUpdateAction = "pc_apk";
+          const verTag = d.latest_version ? ` (${d.latest_version})` : "";
+          const notes = d.release_notes ? `${d.release_notes} • ` : "";
+          $("updatePromptTitle").textContent = `🚀 Có bản cập nhật ứng dụng mới${verTag}!`;
+          $("updatePromptDesc").textContent = `${notes}Dung lượng ${d.pc_apk_size || "APK mới"}. Bạn có muốn tải & cài đặt ngay không?`;
+          $("updatePromptAcceptBtn").textContent = "⬇ Tải & Cài đặt ngay";
+          banner.style.display = "block";
+        } else if (d.pc_ui_update) {
+          currentUpdateAction = "pc_ui";
+          const verTag = d.latest_version ? ` (${d.latest_version})` : "";
+          $("updatePromptTitle").textContent = `✨ Có bản cập nhật giao diện mới${verTag}!`;
+          $("updatePromptDesc").textContent = `${d.release_notes || "Cập nhật tức thì trong 1 giây, không cần cài lại app."} Cập nhật ngay?`;
+          $("updatePromptAcceptBtn").textContent = "⚡ Cập nhật giao diện ngay";
+          banner.style.display = "block";
+        } else if (d.ytdlp_update) {
+          currentUpdateAction = "ytdlp";
+          $("updatePromptTitle").textContent = "🔄 Có bản cập nhật lõi yt-dlp mới!";
+          $("updatePromptDesc").textContent = `Phiên bản mới: ${d.ytdlp_latest} (hiện tại: ${d.ytdlp_current}). Bạn có muốn cập nhật ngay không?`;
+          $("updatePromptAcceptBtn").textContent = "⬇ Cập nhật yt-dlp ngay";
+          banner.style.display = "block";
+        } else if (manual) {
+          banner.style.display = "none";
+          const cloudNote = d.cloud_reachable ? " • ☁️ Cloud 24/7 sẵn sàng" : " • Kiểm tra lại mạng";
+          $("updateYtdlpMsg").textContent = `Đang dùng bản mới nhất! yt-dlp ${d.ytdlp_current || "OK"}${cloudNote}`;
+        }
+      } catch {
+        if (manual) $("updateYtdlpMsg").textContent = "Không thể kiểm tra cập nhật (kiểm tra lại Wi-Fi / mạng).";
+      } finally {
+        if (manual) {
+          btn.disabled = false;
+          btn.textContent = "🔍 Kiểm tra ngay";
+        }
+      }
+    }
+
+    async function pollOtaApkProgress() {
+      try {
+        const res = await fetch(`/api/ota/status?_t=${Date.now()}`, { cache: "no-store" });
+        const st = await res.json();
+        $("otaProgressWrap").style.display = "block";
+        $("otaProgressFill").style.width = `${Number(st.progress || 0)}%`;
+        $("otaProgressMsg").textContent = st.message || "";
+        if (st.status === "downloading") {
+          otaPollTimer = setTimeout(pollOtaApkProgress, 450);
+        } else if (st.status === "need_permission") {
+          $("otaProgressFill").className = "progress-fill done";
+          $("otaInstallBtn").style.display = "inline-flex";
+          $("updatePromptAcceptBtn").disabled = false;
+          $("updatePromptAcceptBtn").textContent = "⬇ Tải lại";
+        } else if (st.status === "ready") {
+          $("otaProgressFill").className = "progress-fill done";
+          $("otaInstallBtn").style.display = "inline-flex";
+          $("updatePromptAcceptBtn").disabled = false;
+          $("updatePromptAcceptBtn").textContent = "⬇ Tải lại";
+        } else if (st.status === "error") {
+          $("otaProgressMsg").textContent = `${st.message} ${st.error ? "(" + st.error + ")" : ""}`;
+          $("updatePromptAcceptBtn").disabled = false;
+          $("updatePromptAcceptBtn").textContent = "🔄 Thử tải lại";
+        }
+      } catch {
+        otaPollTimer = setTimeout(pollOtaApkProgress, 800);
+      }
+    }
+
+    window.onPcPaired = function (url) {
+      if (!url) return;
+      $("pcOtaUrlInput").value = url;
+      showBanner("info", "✅ Đã ghép đôi thành công với máy tính! Từ giờ app sẽ tự kiểm tra bản cập nhật mới mỗi khi mở.");
+      setTimeout(() => checkUpdatesAuto(true), 400);
+    };
+
+    async function inspectVideo() {
+      const url = $("urlInput").value.trim();
+      if (!url) { showBanner("error", "Hãy dán đường dẫn trước."); return; }
+      showBanner("", "");
+      const btn = $("inspectBtn");
+      btn.disabled = true; btn.textContent = "Đang quét...";
+      try {
+        const res = await fetch("/api/info", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url })
+        });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.detail || "Không lấy được thông tin.");
+
+        if (d.is_playlist) {
+          $("previewCard").classList.remove("visible");
+          $("chaptersBox").classList.remove("visible");
+          highlightPlat("youtube");
+          renderPlaylist(d);
+          showBanner("info", `Playlist "${d.title}" có ${d.count} video.`);
+          return;
+        }
+
+        $("playlistBox").classList.remove("visible");
+        $("previewThumb").src = d.thumbnail || "";
+        $("previewTitle").textContent = d.title;
+        $("previewSub").textContent = `${d.platform_label} • ${d.uploader} • ${d.duration_string}`;
+        $("previewCard").classList.add("visible");
+        highlightPlat(d.platform);
+        $("scanCommentsBtn").style.display = d.platform === "youtube" ? "inline-flex" : "none";
+        $("scanPlaylistBtn").style.display = d.platform === "youtube" && d.playlist_id ? "inline-flex" : "none";
+
+        if (Array.isArray(d.resolutions) && d.resolutions.length) {
+          state.resolutions = d.resolutions;
+          if (state.mediaType === "mp4") renderQuality();
+        }
+        renderChapters(d.chapters || [], d.chapters_source || "", url);
+      } catch (e) {
+        showBanner("error", e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "🔍 Kiểm tra";
+      }
+    }
+
+    function renderChapters(list, src, url) {
+      state.chapters = list || [];
+      state.chaptersUrl = url || $("urlInput").value.trim();
+      if (!state.chapters.length) { $("chaptersBox").classList.remove("visible"); return; }
+      $("chaptersCount").textContent = state.chapters.length;
+      $("chaptersSource").textContent = src === "chapters" ? "Chapters" : src === "comment" ? "Bình luận" : "Mô tả";
+      $("chaptersList").innerHTML = state.chapters.map((c, i) => `
+        <div class="item-row">
+          <label class="item-top">
+            <input type="checkbox" class="ch-chk" data-i="${i}" onchange="updChCnt()" />
+            <div class="item-name">${esc(c.title)}</div>
+          </label>
+          <div class="item-foot">
+            <span class="badge badge-time">${esc(c.start_str)} → ${esc(c.end_str || "hết")}</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-secondary btn-sm" onclick="fillCh(${i})">Điền mốc</button>
+              <button class="btn-primary btn-sm" onclick="dlOneCh(${i})">⬇ Tải</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+      $("chaptersBox").classList.add("visible");
+      updChCnt();
+    }
+
+    window.updChCnt = () => {
+      const n = $("chaptersList").querySelectorAll(".ch-chk:checked").length;
+      $("dlChBtn").textContent = `✂ Tải đoạn chọn (${n})`;
+      $("dlChBtn").disabled = n === 0;
+    };
+
+    window.fillCh = (i) => {
+      const c = state.chapters[i]; if (!c) return;
+      $("dlStartTime").value = c.start_str || "00:00";
+      $("dlEndTime").value = c.end_str || "";
+      showBanner("info", `Đã điền mốc "${c.title}"`);
+    };
+
+    async function queueCh(c) {
+      const res = await fetch("/api/download", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          url: state.chaptersUrl || $("urlInput").value.trim(),
+          media_type: state.mediaType, quality: $("qualitySelect").value,
+          start_time: c.start_str || "00:00", end_time: c.end_str || null,
+          custom_title: c.title,
+          save_thumbnail: $("saveThumbOpt").checked,
+          embed_thumbnail: $("embedThumbOpt").checked
+        })
+      });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.detail || "Lỗi tải đoạn");
+    }
+
+    window.dlOneCh = async (i) => {
+      const c = state.chapters[i]; if (!c) return;
+      try {
+        await queueCh(c);
+        showBanner("info", `Đã thêm "${c.title}" vào Tiến trình!`);
+        await refreshJobs();
+        switchPage("jobs");
+      } catch (e) { showBanner("error", e.message); }
+    };
+
+    function renderPlaylist(pl) {
+      state.playlist = pl;
+      const items = pl.entries || [];
+      if (!items.length) { $("playlistBox").classList.remove("visible"); return; }
+      $("playlistTitle").textContent = pl.title || "Playlist";
+      $("playlistCount").textContent = items.length;
+      $("playlistList").innerHTML = items.map((it, i) => `
+        <div class="item-row pl-row" data-s="${esc((it.title + " " + (it.uploader || "")).toLowerCase())}">
+          <label class="item-top">
+            <input type="checkbox" class="pl-chk" data-i="${i}" checked onchange="updPlCnt()" />
+            <div class="item-name">#${String(it.index).padStart(2,"0")} ${esc(it.title)}</div>
+          </label>
+          <div class="item-foot">
+            <span class="badge badge-time">${esc(it.duration_string || "Video")}</span>
+            <button class="btn-primary btn-sm" onclick="dlOnePl(${i})">⬇ Tải</button>
+          </div>
+        </div>
+      `).join("");
+      $("playlistBox").classList.add("visible");
+      updPlCnt();
+    }
+
+    window.updPlCnt = () => {
+      const n = $("playlistList").querySelectorAll(".pl-chk:checked").length;
+      $("dlPlBtn").textContent = `⬇ Tải đã chọn (${n})`;
+      $("dlPlBtn").disabled = n === 0;
+    };
+
+    async function queuePl(it, i) {
+      const sub = $("playlistSubfolderOpt").checked && state.playlist?.title ? state.playlist.title : null;
+      const num = String(it.index || i + 1).padStart(2, "0");
+      const res = await fetch("/api/download", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          url: it.url, media_type: state.mediaType, quality: $("qualitySelect").value,
+          custom_title: `${num} - ${it.title}`, subfolder: sub,
+          save_thumbnail: $("saveThumbOpt").checked, embed_thumbnail: $("embedThumbOpt").checked,
+          subtitle_lang: $("subtitleLangSelect").value || null
+        })
+      });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.detail || "Lỗi thêm video playlist");
+    }
+
+    window.dlOnePl = async (i) => {
+      const it = state.playlist?.entries?.[i]; if (!it) return;
+      try { await queuePl(it, i); await refreshJobs(); switchPage("jobs"); }
+      catch (e) { showBanner("error", e.message); }
+    };
+
+    async function startDownload(force = false) {
+      const forceFlag = force === true;
+      const url = $("urlInput").value.trim();
+      if (!url) { showBanner("error", "Hãy dán link video hoặc Playlist."); return; }
+      if (/youtube\.com\/playlist\?/i.test(url)) { await inspectVideo(); return; }
+      showBanner("", "");
+      const btn = $("downloadBtn"); btn.disabled = true; btn.textContent = "Đang khởi tạo...";
+      try {
+        const res = await fetch("/api/download", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            url, media_type: state.mediaType, quality: $("qualitySelect").value,
+            start_time: $("dlStartTime").value.trim() || null,
+            end_time: $("dlEndTime").value.trim() || null,
+            save_thumbnail: $("saveThumbOpt").checked,
+            embed_thumbnail: $("embedThumbOpt").checked,
+            subtitle_lang: $("subtitleLangSelect").value || null,
+            force: forceFlag
+          })
+        });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.detail || "Không thể tải.");
+        if (d.duplicate && d.existing) {
+          showDuplicateWarning(d.existing);
+          return;
+        }
+        await refreshJobs();
+        switchPage("jobs");
+      } catch (e) { showBanner("error", e.message); }
+      finally { btn.disabled = false; btn.textContent = "⬇ Tải xuống ngay"; }
+    }
+
+    async function dlThumbnail() {
+      const url = $("urlInput").value.trim();
+      if (!url) { showBanner("error", "Hãy dán đường dẫn trước."); return; }
+      showBanner("", "");
+      $("thumbQuickBtn").disabled = true;
+      try {
+        const res = await fetch("/api/thumbnail", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url })
+        });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.detail || "Tải ảnh thất bại.");
+        showBanner("info", `Đã lưu ảnh vào ${d.folder}/ (${d.size})`);
+        refreshFiles();
+      } catch (e) { showBanner("error", e.message); }
+      finally { $("thumbQuickBtn").disabled = false; }
+    }
+
+    let prevDone = -1;
+    let refreshing = false;
+
+    async function refreshJobs() {
+      if (refreshing) return;
+      refreshing = true;
+      try {
+        const res = await fetch(`/api/jobs?_t=${Date.now()}`, { cache: "no-store" });
+        const jobs = await res.json();
+        const active = jobs.filter(j => ["queued","downloading","processing"].includes(j.status));
+        const resumable = jobs.filter(j => ["interrupted","paused","error"].includes(j.status));
+        const done = jobs.filter(j => j.status === "done");
+
+        $("navJobsBadge").textContent = active.length ? `(${active.length})` : "";
+        $("resumeAllBtn").style.display = resumable.length ? "inline-flex" : "none";
+        $("doneCnt").textContent = done.length;
+        $("clearDoneBtn").style.display = done.length ? "inline-flex" : "none";
+
+        if (prevDone !== -1 && done.length !== prevDone) refreshFiles();
+        prevDone = done.length;
+
+        const el = $("jobList");
+        if (!jobs.length) {
+          el.innerHTML = '<div class="empty">Chưa có tác vụ tải nào.</div>';
+        } else {
+          el.innerHTML = jobs.map(j => {
+            const stBadge = j.status === "done" ? '<span class="badge badge-done">Xong</span>'
+              : j.status === "paused" ? '<span class="badge badge-active">Tạm dừng</span>'
+              : j.status === "interrupted" ? '<span class="badge badge-err">Gián đoạn</span>'
+              : j.status === "error" ? '<span class="badge badge-err">Lỗi</span>'
+              : '<span class="badge badge-active">Đang chạy</span>';
+            const tBadge = j.media_type === "mp3"
+              ? `<span class="badge badge-mp3">MP3 ${esc(j.quality)}k</span>`
+              : `<span class="badge badge-mp4">MP4 ${j.quality === "best" ? "AUTO" : esc(j.quality)+"p"}</span>`;
+            const barCls = j.status === "done" ? "done" : (j.status === "paused" || j.status === "interrupted") ? "paused" : "";
+            const meta = [j.message];
+            if (j.speed) meta.push(j.speed);
+            if (j.eta && j.status === "downloading") meta.push("Còn " + j.eta);
+            if (j.file_size && j.status === "done") meta.push(j.file_size);
+
+            let btns = "";
+            if (["queued","downloading","processing"].includes(j.status)) {
+              btns += `<button class="btn-amber btn-sm" onclick="pauseJob('${j.id}')">⏸ Dừng</button>`;
+            } else if (["paused","interrupted","error"].includes(j.status)) {
+              btns += `<button class="btn-success btn-sm" onclick="resumeJob('${j.id}')">▶ Tiếp tục</button>`;
+            }
+            btns += `<button class="btn-danger btn-sm" onclick="delJob('${j.id}')">✕</button>`;
+
+            return `
+              <div class="item-row">
+                <div class="item-name">${esc(j.title)}</div>
+                <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:5px;">
+                  ${j.platform_label ? `<span class="badge badge-mp4">${esc(j.platform_label)}</span>` : ""}
+                  ${tBadge} ${stBadge}
+                </div>
+                <div class="progress-track"><div class="progress-fill ${barCls}" style="width:${Number(j.progress||0)}%"></div></div>
+                <div class="item-foot">
+                  <span style="font-size:11.8px; color:var(--muted); flex:1;">${esc(meta.filter(Boolean).join(" • "))}</span>
+                  <div style="display:flex; gap:6px;">${btns}</div>
+                </div>
+                ${j.error ? `<div style="color:#fca5a5; font-size:11.5px; margin-top:4px; word-break:break-word;">${esc(j.error)}</div>` : ""}
+              </div>
+            `;
+          }).join("");
+        }
+
+        if (state.pollTimer) { clearTimeout(state.pollTimer); state.pollTimer = null; }
+        if (active.length) state.pollTimer = setTimeout(refreshJobs, 900);
+      } catch {}
+      finally { refreshing = false; }
+    }
+
+    window.pauseJob = async (id) => { await fetch(`/api/jobs/${id}/pause`, { method: "POST" }); refreshJobs(); };
+    window.resumeJob = async (id) => { await fetch(`/api/jobs/${id}/resume`, { method: "POST" }); refreshJobs(); };
+    window.delJob = async (id) => { await fetch(`/api/jobs/${id}`, { method: "DELETE" }); refreshJobs(); };
+
+    async function refreshFiles() {
+      try {
+        const q = encodeURIComponent($("searchInput").value.trim());
+        const res = await fetch(`/api/files?category=${state.activeCat}&q=${q}&_t=${Date.now()}`, { cache: "no-store" });
+        const d = await res.json();
+        const c = d.counts || { all:0, video:0, mp3:0, gif:0, subtitles:0, thumbnails:0 };
+        $("cntAll").textContent = c.all;
+        $("cntVideo").textContent = c.video;
+        $("cntMp3").textContent = c.mp3;
+        $("cntGif").textContent = c.gif || 0;
+        $("cntSub").textContent = c.subtitles || 0;
+        $("cntThumb").textContent = c.thumbnails;
+        $("navFilesBadge").textContent = c.all ? `(${c.all})` : "";
+        const playAllBtn = $("playAllMp3Btn");
+        if (playAllBtn) {
+          playAllBtn.style.display = c.mp3 > 0 ? "inline-flex" : "none";
+          playAllBtn.textContent = `🎧 Phát hết (${c.mp3})`;
+        }
+
+        const files = d.files || [];
+        if ((state.activeCat === "all" || state.activeCat === "mp3") && !q) {
+          mp3PlayerState.allTracks = files.filter(f => f.category === "mp3");
+        }
+        if (!files.length) { $("fileList").innerHTML = '<div class="empty">Chưa có file nào.</div>'; return; }
+
+        $("fileList").innerHTML = files.map(f => {
+          const cat = f.category;
+          const ec = encodeURIComponent(cat);
+          const ep = encPath(f.name);
+          const rn = encodeURIComponent(f.name);
+          const bCls = cat === "mp3" ? "badge-mp3" : cat === "subtitles" ? "badge-sub" : (cat === "thumbnails" || cat === "gif") ? "badge-thumb" : "badge-mp4";
+          const img = (cat === "thumbnails" || cat === "gif") ? `<img class="thumb-mini" src="/api/files/${ec}/${ep}" onclick="openPlay('${ec}','${rn}','${esc(f.ext)}')" />` : "";
+          const cutBtn = (cat === "video" || cat === "mp3") ? `<button class="btn-purple btn-sm" onclick="openTrim('${ec}','${rn}','${esc(f.ext)}')">✂ Cắt</button>` : "";
+          const playLbl = cat === "subtitles" ? "📄 Xem" : (cat === "thumbnails" || cat === "gif") ? "👁 Xem" : "▶ Phát";
+          return `
+            <div class="item-row">
+              <div style="display:flex; gap:10px; align-items:center;">
+                ${img}
+                <div style="flex:1; min-width:0;">
+                  <div class="item-name">${esc(f.display_name || f.name)}</div>
+                  <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">
+                    <span class="badge ${bCls}">${esc(f.ext)}</span> ${esc(f.size)} • ${esc(f.folder)}
+                  </div>
+                </div>
+              </div>
+              <div class="btn-row" style="margin-top:8px;">
+                <button class="btn-secondary btn-sm flex-1" onclick="openPlay('${ec}','${rn}','${esc(f.ext)}')">${playLbl}</button>
+                ${cutBtn}
+                <button class="btn-secondary btn-sm" onclick="shareFile('${ec}','${rn}')">📤 Chia sẻ</button>
+                <button class="btn-danger btn-sm" onclick="delFile('${ec}','${rn}')">Xóa</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch {}
+    }
+
+    window.openPlay = async (ec, rn, ext) => {
+      const cat = decodeURIComponent(ec), name = decodeURIComponent(rn);
+      $("playerTitle").textContent = name;
+      const src = `/api/files/${ec}/${encPath(name)}`;
+      if (cat === "subtitles" || ext === "srt" || ext === "vtt") {
+        $("playerBody").innerHTML = '<pre class="sub-viewer">Đang tải nội dung phụ đề...</pre>';
+        $("playerModal").classList.add("open");
+        try {
+          const r = await fetch(src);
+          const t = await r.text();
+          $("playerBody").innerHTML = `<pre class="sub-viewer">${esc(t)}</pre>`;
+        } catch {
+          $("playerBody").innerHTML = '<pre class="sub-viewer">Không đọc được file phụ đề.</pre>';
+        }
+        return;
+      }
+      if (cat === "mp3" || ext === "mp3") {
+        playMp3TrackByName(name);
+        return;
+      }
+      $("playerBody").innerHTML = (cat === "thumbnails" || cat === "gif" || ext === "gif") ? `<img class="full" src="${src}" />`
+        : `<video controls autoplay playsinline src="${src}"></video>`;
+      $("playerModal").classList.add("open");
+    };
+
+    function closePlayer() { $("playerModal").classList.remove("open"); $("playerBody").innerHTML = ""; }
+
+    window.openTrim = (ec, rn, ext) => {
+      const cat = decodeURIComponent(ec), name = decodeURIComponent(rn);
+      state.trimTarget = { category: cat, filename: name };
+      $("trimTitle").textContent = "✂ Cắt: " + name;
+      $("trimError").style.display = "none";
+      $("trimInfo").style.display = "none";
+      $("trimStart").value = "00:00";
+      $("trimEnd").value = "00:30";
+      $("trimOutputName").value = "";
+      $("trimAccurate").checked = false;
+      $("trimOutputFormat").innerHTML = cat === "mp3"
+        ? '<option value="same">MP3 (lưu vào MP3)</option>'
+        : '<option value="same">MP4 Video (lưu vào Video)</option><option value="mp3">Tách đoạn thành MP3 (320k)</option><option value="gif">Xuất thành ảnh động GIF (tối đa 30s)</option>';
+      const src = `/api/files/${ec}/${encPath(name)}`;
+      $("trimPlayerWrap").innerHTML = cat === "mp3"
+        ? `<audio id="trimEl" controls src="${src}"></audio>`
+        : `<video id="trimEl" controls playsinline src="${src}"></video>`;
+      $("trimEl").addEventListener("loadedmetadata", () => {
+        const d = $("trimEl").duration;
+        if (d && Number.isFinite(d)) $("trimEnd").value = fmtSec(Math.min(d, 30));
+      });
+      $("trimModal").classList.add("open");
+    };
+
+    function closeTrim() { $("trimModal").classList.remove("open"); $("trimPlayerWrap").innerHTML = ""; state.trimTarget = null; }
+
+    window.shareFile = async (ec, rn) => {
+      const name = decodeURIComponent(rn);
+      await fetch(`/api/share/${ec}/${encPath(name)}`, { method: "POST" });
+    };
+
+    window.delFile = async (ec, rn) => {
+      const name = decodeURIComponent(rn);
+      if (!confirm(`Xóa "${name}"?`)) return;
+      await fetch(`/api/files/${ec}/${encPath(name)}`, { method: "DELETE" });
+      refreshFiles();
+    };
+
+    // Android Share Sheet receiver & Back button handler
+    window.onSharedUrl = function (url) {
+      if (!url) return;
+      switchPage("download");
+      $("urlInput").value = url.trim();
+      highlightPlat(detectPlat(url));
+      inspectVideo();
+    };
+
+    window.handleAndroidBack = function () {
+      if ($("themeModal").classList.contains("open")) { $("themeModal").classList.remove("open"); return true; }
+      if ($("trimModal").classList.contains("open")) { closeTrim(); return true; }
+      if ($("playerModal").classList.contains("open")) { closePlayer(); return true; }
+      if (state.page !== "download") { switchPage("download"); return true; }
+      return false;
+    };
+
+    // Wire events
+    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchPage(b.dataset.page)));
+    $("modeMp4").addEventListener("click", () => setMode("mp4"));
+    $("modeMp3").addEventListener("click", () => setMode("mp3"));
+    $("urlInput").addEventListener("input", (e) => highlightPlat(detectPlat(e.target.value)));
+    $("pasteBtn").addEventListener("click", async () => {
+      let text = "";
+      if (window.AndroidBridge && window.AndroidBridge.readClipboard) {
+        text = window.AndroidBridge.readClipboard();
+      } else if (navigator.clipboard) {
+        try { text = await navigator.clipboard.readText(); } catch {}
+      }
+      if (text) { $("urlInput").value = text.trim(); highlightPlat(detectPlat(text)); showBanner("",""); }
+    });
+    $("inspectBtn").addEventListener("click", inspectVideo);
+    $("thumbQuickBtn").addEventListener("click", dlThumbnail);
+    $("previewThumbBtn").addEventListener("click", dlThumbnail);
+    $("downloadBtn").addEventListener("click", startDownload);
+    $("scanCommentsBtn").addEventListener("click", async () => {
+      const url = $("urlInput").value.trim(); if (!url) return;
+      const b = $("scanCommentsBtn"); b.disabled = true; b.textContent = "Đang quét...";
+      try {
+        const res = await fetch("/api/chapters/comments", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ url }) });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.detail);
+        if (!d.chapters?.length) showBanner("error", "Không tìm thấy mốc thời gian trong bình luận.");
+        else { renderChapters(d.chapters, "comment", url); showBanner("info", `Tìm thấy ${d.chapters.length} mốc trong bình luận!`); }
+      } catch (e) { showBanner("error", e.message); }
+      finally { b.disabled = false; b.textContent = "💬 Mốc bình luận"; }
+    });
+    $("scanPlaylistBtn").addEventListener("click", async () => {
+      const url = $("urlInput").value.trim(); if (!url) return;
+      const b = $("scanPlaylistBtn"); b.disabled = true; b.textContent = "Đang quét...";
+      try {
+        const res = await fetch("/api/playlist", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ url }) });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.detail);
+        renderPlaylist(d);
+      } catch (e) { showBanner("error", e.message); }
+      finally { b.disabled = false; b.textContent = "📋 Quét cả Playlist"; }
+    });
+
+    $("selAllChBtn").addEventListener("click", () => { $("chaptersList").querySelectorAll(".ch-chk").forEach(c => c.checked = true); updChCnt(); });
+    $("clrChBtn").addEventListener("click", () => { $("chaptersList").querySelectorAll(".ch-chk").forEach(c => c.checked = false); updChCnt(); });
+    $("dlChBtn").addEventListener("click", async () => {
+      const chks = Array.from($("chaptersList").querySelectorAll(".ch-chk:checked"));
+      if (!chks.length) return;
+      $("dlChBtn").disabled = true;
+      try {
+        for (const c of chks) await queueCh(state.chapters[Number(c.dataset.i)]);
+        await refreshJobs(); switchPage("jobs");
+      } catch (e) { showBanner("error", e.message); }
+      finally { updChCnt(); }
+    });
+
+    $("selAllPlBtn").addEventListener("click", () => {
+      $("playlistList").querySelectorAll(".pl-row").forEach(r => { if (r.style.display !== "none") r.querySelector(".pl-chk").checked = true; });
+      updPlCnt();
+    });
+    $("clrPlBtn").addEventListener("click", () => { $("playlistList").querySelectorAll(".pl-chk").forEach(c => c.checked = false); updPlCnt(); });
+    $("playlistFilterInput").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      $("playlistList").querySelectorAll(".pl-row").forEach(r => { r.style.display = !q || (r.dataset.s || "").includes(q) ? "" : "none"; });
+    });
+    $("dlPlBtn").addEventListener("click", async () => {
+      const chks = Array.from($("playlistList").querySelectorAll(".pl-chk:checked"));
+      if (!chks.length || !state.playlist) return;
+      $("dlPlBtn").disabled = true;
+      try {
+        for (const c of chks) { const i = Number(c.dataset.i); await queuePl(state.playlist.entries[i], i); }
+        await refreshJobs(); switchPage("jobs");
+      } catch (e) { showBanner("error", e.message); }
+      finally { updPlCnt(); }
+    });
+
+    $("resumeAllBtn").addEventListener("click", async () => { await fetch("/api/jobs/resume-all", { method: "POST" }); refreshJobs(); });
+    $("clearDoneBtn").addEventListener("click", async () => {
+      await fetch("/api/jobs/clear", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ scope: "done" }) });
+      refreshJobs();
+    });
+    $("autoResumeToggle").addEventListener("change", async (e) => {
+      await fetch("/api/settings", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ auto_resume_on_start: e.target.checked }) });
+    });
+    $("checkAllUpdatesBtn").addEventListener("click", () => checkUpdatesAuto(true));
+    $("savePcOtaBtn").addEventListener("click", async () => {
+      const url = $("pcOtaUrlInput").value.trim();
+      try {
+        const res = await fetch("/api/ota/pair", {
+          method: "POST", headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({ url })
+        });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.detail || "Lỗi lưu kết nối.");
+        $("updateYtdlpMsg").textContent = url
+          ? "✅ Đã lưu kết nối máy tính! Đang kiểm tra bản cập nhật..."
+          : "Đã hủy kết nối máy tính.";
+        if (url) checkUpdatesAuto(true);
+      } catch (e) {
+        $("updateYtdlpMsg").textContent = "Lỗi: " + e.message;
+      }
+    });
+    $("updatePromptLaterBtn").addEventListener("click", () => {
+      $("updatePromptBanner").style.display = "none";
+    });
+    $("otaInstallBtn").addEventListener("click", async () => {
+      await fetch("/api/ota/install-apk", { method: "POST" });
+      pollOtaApkProgress();
+    });
+    $("updatePromptAcceptBtn").addEventListener("click", async () => {
+      const btn = $("updatePromptAcceptBtn");
+      btn.disabled = true;
+      if (currentUpdateAction === "pc_apk") {
+        btn.textContent = "⏳ Đang tải APK...";
+        $("otaProgressWrap").style.display = "block";
+        $("otaProgressFill").className = "progress-fill";
+        try {
+          const res = await fetch("/api/ota/apply-apk", { method: "POST" });
+          const d = await res.json();
+          if (!res.ok) throw new Error(d.detail || "Không tải được APK.");
+          pollOtaApkProgress();
+        } catch (e) {
+          $("otaProgressMsg").textContent = e.message;
+          btn.disabled = false;
+          btn.textContent = "🔄 Thử lại";
+        }
+      } else if (currentUpdateAction === "pc_ui") {
+        btn.textContent = "⏳ Đang cập nhật...";
+        try {
+          const res = await fetch("/api/ota/apply-ui", { method: "POST" });
+          const d = await res.json();
+          if (!res.ok) throw new Error(d.detail || "Cập nhật giao diện thất bại.");
+          location.reload();
+        } catch (e) {
+          $("updatePromptDesc").textContent = "Lỗi: " + e.message;
+          btn.disabled = false;
+          btn.textContent = "⚡ Thử lại";
+        }
+      } else if (currentUpdateAction === "ytdlp") {
+        btn.textContent = "⏳ Đang cập nhật yt-dlp...";
+        try {
+          const res = await fetch("/api/update-ytdlp", { method: "POST" });
+          const d = await res.json();
+          if (!res.ok) throw new Error(d.detail || "Cập nhật yt-dlp thất bại.");
+          $("updatePromptBanner").style.display = "none";
+          showBanner("info", `✅ Đã cập nhật yt-dlp thành công (${d.version})!`);
+        } catch (e) {
+          $("updatePromptDesc").textContent = "Lỗi: " + e.message;
+          btn.disabled = false;
+          btn.textContent = "⬇ Thử lại";
+        }
+      }
+    });
+
+    $("updateYtdlpBtn").addEventListener("click", async () => {
+      const b = $("updateYtdlpBtn"); b.disabled = true; b.textContent = "Đang cập nhật...";
+      try {
+        const res = await fetch("/api/update-ytdlp", { method: "POST" });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.detail);
+        $("updateYtdlpMsg").textContent = `Cập nhật yt-dlp xong (${d.status}) • Phiên bản: ${d.version}`;
+      } catch (e) { $("updateYtdlpMsg").textContent = "Lỗi cập nhật: " + e.message; }
+      finally { b.disabled = false; b.textContent = "🔄 Cập nhật yt-dlp thủ công"; }
+    });
+
+    $("catTabs").addEventListener("click", (e) => {
+      const p = e.target.closest(".tab-pill"); if (!p) return;
+      state.activeCat = p.dataset.cat;
+      $("catTabs").querySelectorAll(".tab-pill").forEach(x => x.classList.toggle("active", x === p));
+      refreshFiles();
+    });
+    $("refreshFilesBtn").addEventListener("click", refreshFiles);
+    let sd = null;
+    $("searchInput").addEventListener("input", () => { clearTimeout(sd); sd = setTimeout(refreshFiles, 200); });
+
+    $("closePlayerBtn").addEventListener("click", closePlayer);
+    $("closeTrimBtn").addEventListener("click", closeTrim);
+    $("setStartNowBtn").addEventListener("click", () => { const el = $("trimEl"); if (el) $("trimStart").value = fmtSec(el.currentTime); });
+    $("setEndNowBtn").addEventListener("click", () => { const el = $("trimEl"); if (el) $("trimEnd").value = fmtSec(el.currentTime); });
+    $("previewCutBtn").addEventListener("click", () => {
+      const el = $("trimEl"); if (!el) return;
+      const s = parseSec($("trimStart").value), e = parseSec($("trimEnd").value);
+      if (Number.isNaN(s) || Number.isNaN(e) || e <= s) return;
+      if (state.stopPreviewFn) el.removeEventListener("timeupdate", state.stopPreviewFn);
+      state.stopPreviewFn = () => { if (el.currentTime >= e) { el.pause(); el.removeEventListener("timeupdate", state.stopPreviewFn); } };
+      el.addEventListener("timeupdate", state.stopPreviewFn);
+      el.currentTime = s; el.play();
+    });
+    $("doTrimBtn").addEventListener("click", async () => {
+      if (!state.trimTarget) return;
+      $("trimError").style.display = "none"; $("trimInfo").style.display = "none";
+      const b = $("doTrimBtn"); b.disabled = true; b.textContent = "Đang cắt...";
+      try {
+        const res = await fetch("/api/trim", {
+          method: "POST", headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({
+            category: state.trimTarget.category, filename: state.trimTarget.filename,
+            start_time: $("trimStart").value.trim(), end_time: $("trimEnd").value.trim(),
+            output_format: $("trimOutputFormat").value, accurate: $("trimAccurate").checked,
+            output_name: $("trimOutputName").value.trim() || null
+          })
+        });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.detail || "Cắt thất bại.");
+        $("trimInfo").textContent = `Cắt xong! Lưu vào ${d.folder}/ (${d.size})`;
+        $("trimInfo").style.display = "block";
+        refreshFiles();
+      } catch (e) { $("trimError").textContent = e.message; $("trimError").style.display = "block"; }
+      finally { b.disabled = false; b.textContent = "✂ Cắt & Lưu"; }
+    });
+
+    function extractBatchUrls() {
+      const raw = $("batchUrlsInput").value || "";
+      const seen = new Set();
+      const urls = [];
+      for (const line of raw.split(/\r?\n/)) {
+        const matches = line.match(/https?:\/\/[^\s]+/gi) || [];
+        for (const m of matches) {
+          const clean = m.replace(/[),.;]+$/, "");
+          if (!seen.has(clean)) { seen.add(clean); urls.push(clean); }
+        }
+      }
+      return urls;
+    }
+
+    function updBatchUi() {
+      const urls = extractBatchUrls();
+      $("batchLinkCount").textContent = `Đã nhận diện ${urls.length} đường dẫn hợp lệ`;
+      $("batchDownloadBtn").textContent = `⬇ Tải hàng loạt (${urls.length})`;
+      $("batchDownloadBtn").disabled = urls.length === 0;
+    }
+
+    $("toggleBatchBtn").addEventListener("click", () => {
+      $("batchBox").classList.toggle("visible");
+    });
+    $("batchUrlsInput").addEventListener("input", updBatchUi);
+    $("batchPasteBtn").addEventListener("click", async () => {
+      let text = "";
+      if (window.AndroidBridge && window.AndroidBridge.readClipboard) {
+        text = window.AndroidBridge.readClipboard();
+      } else if (navigator.clipboard) {
+        try { text = await navigator.clipboard.readText(); } catch {}
+      }
+      if (text) {
+        const cur = $("batchUrlsInput").value.trim();
+        $("batchUrlsInput").value = cur ? `${cur}\n${text.trim()}` : text.trim();
+        updBatchUi();
+      }
+    });
+    $("batchClearBtn").addEventListener("click", () => { $("batchUrlsInput").value = ""; updBatchUi(); });
+    $("batchDownloadBtn").addEventListener("click", async () => {
+      const urls = extractBatchUrls();
+      if (!urls.length) return;
+      showBanner("", "");
+      const b = $("batchDownloadBtn"); b.disabled = true; b.textContent = `Đang thêm ${urls.length} link...`;
+      try {
+        const res = await fetch("/api/download/batch", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            urls, media_type: state.mediaType, quality: $("qualitySelect").value,
+            save_thumbnail: $("saveThumbOpt").checked, embed_thumbnail: $("embedThumbOpt").checked,
+            subtitle_lang: $("subtitleLangSelect").value || null
+          })
+        });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.detail || "Không thể tải hàng loạt.");
+        $("batchUrlsInput").value = "";
+        updBatchUi();
+        await refreshJobs();
+        switchPage("jobs");
+      } catch (e) { showBanner("error", e.message); }
+      finally { updBatchUi(); }
+    });
+
+    $("previewSubBtn").addEventListener("click", async () => {
+      const url = $("urlInput").value.trim();
+      if (!url) { showBanner("error", "Hãy dán link trước."); return; }
+      const lang = $("subtitleLangSelect").value || "vi,en";
+      const b = $("previewSubBtn"); b.disabled = true; b.textContent = "Đang tải phụ đề...";
+      showBanner("", "");
+      try {
+        const res = await fetch("/api/subtitles", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url, lang })
+        });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.detail || "Không có phụ đề.");
+        showBanner("info", `Đã lưu ${d.count} phụ đề vào ${d.folder}/!`);
+        refreshFiles();
+      } catch (e) { showBanner("error", e.message); }
+      finally { b.disabled = false; b.textContent = "💬 Tải phụ đề (.srt)"; }
+    });
+
+    const APP_THEMES = [
+      { id: "crimson-night", name: "Đêm Đỏ Thẫm", tag: "Mặc định", light: false, bg: "#0d1017", s1: "#161b26", s2: "#1f2636", s3: "#283146", bd: "#2c354a", tx: "#f1f4fa", mt: "#98a4bc", ac: "#ff3b5c", ac2: "#ff7043", tr: "#0c0f16" },
+      { id: "midnight-ocean", name: "Đại Dương Đêm", tag: "Dark", light: false, bg: "#07101c", s1: "#0e1a2b", s2: "#15253c", s3: "#1d314f", bd: "#243b5c", tx: "#edf5ff", mt: "#8fa8c8", ac: "#0ea5e9", ac2: "#38bdf8", tr: "#08121f" },
+      { id: "emerald-forest", name: "Rừng Ngọc Lục", tag: "Dark", light: false, bg: "#07140f", s1: "#0e2019", s2: "#152d24", s3: "#1d3b30", bd: "#25493b", tx: "#ecfdf5", mt: "#8eb8a6", ac: "#10b981", ac2: "#34d399", tr: "#081712" },
+      { id: "royal-amethyst", name: "Thạch Anh Tím", tag: "Dark", light: false, bg: "#100a1c", s1: "#19112b", s2: "#23183b", s3: "#2e204c", bd: "#3c2a61", tx: "#f5f0ff", mt: "#a799c6", ac: "#a855f7", ac2: "#ec4899", tr: "#120b20" },
+      { id: "cyberpunk-neon", name: "Cyberpunk 2077", tag: "Neon", light: false, bg: "#0a0714", s1: "#140e24", s2: "#1e1634", s3: "#2a1f47", bd: "#412a6b", tx: "#fdf2ff", mt: "#b39cd4", ac: "#f43f8e", ac2: "#00f5ff", tr: "#0c0818" },
+      { id: "sunset-amber", name: "Hoàng Hôn Cam", tag: "Dark", light: false, bg: "#160d09", s1: "#21140e", s2: "#2d1c14", s3: "#3a251b", bd: "#4f3224", tx: "#fff5ed", mt: "#c7a38e", ac: "#f97316", ac2: "#f59e0b", tr: "#180f0a" },
+      { id: "gold-obsidian", name: "Vàng Đen Luxury", tag: "Luxury", light: false, bg: "#0f0e0b", s1: "#181611", s2: "#232018", s3: "#2f2b20", bd: "#423c2c", tx: "#fefce8", mt: "#b8ae8e", ac: "#eab308", ac2: "#f59e0b", tr: "#12100c" },
+      { id: "nordic-frost", name: "Bắc Âu Nord", tag: "Dark", light: false, bg: "#1c212b", s1: "#242b38", s2: "#2d3646", s3: "#374256", bd: "#435066", tx: "#eceff4", mt: "#a5b1c2", ac: "#88c0d0", ac2: "#81a1c1", tr: "#1b2029" },
+      { id: "dracula-vibe", name: "Dracula Cổ Điển", tag: "Dark", light: false, bg: "#191a24", s1: "#222433", s2: "#2b2e42", s3: "#353952", bd: "#444866", tx: "#f8f8f2", mt: "#a6adc8", ac: "#bd93f9", ac2: "#ff79c6", tr: "#191b26" },
+      { id: "tokyo-night", name: "Đêm Tokyo", tag: "Dark", light: false, bg: "#11131f", s1: "#181c2e", s2: "#21263d", s3: "#2a314f", bd: "#374066", tx: "#e0e7ff", mt: "#95a2cc", ac: "#7aa2f7", ac2: "#bb9af7", tr: "#121523" },
+      { id: "sakura-dusk", name: "Anh Đào Đêm", tag: "Dark", light: false, bg: "#180d14", s1: "#24141e", s2: "#301b29", s3: "#3e2436", bd: "#543248", tx: "#fdf2f8", mt: "#cca2ba", ac: "#f472b6", ac2: "#fb7185", tr: "#1a0e16" },
+      { id: "matrix-hacker", name: "Ma Trận Xanh", tag: "Neon", light: false, bg: "#050d07", s1: "#0b180e", s2: "#112416", s3: "#183220", bd: "#21462c", tx: "#e6ffec", mt: "#82b891", ac: "#22c55e", ac2: "#4ade80", tr: "#061008" },
+      { id: "blood-moon", name: "Trăng Máu", tag: "Dark", light: false, bg: "#140709", s1: "#1f0d11", s2: "#2b1318", s3: "#381a21", bd: "#4f252e", tx: "#fff1f2", mt: "#c997a0", ac: "#ef4444", ac2: "#f97316", tr: "#17090b" },
+      { id: "deep-teal", name: "Xanh Mòng Két", tag: "Dark", light: false, bg: "#071417", s1: "#0e2024", s2: "#152d33", s3: "#1d3b42", bd: "#264d57", tx: "#ecfeff", mt: "#8fbcc4", ac: "#14b8a6", ac2: "#22d3ee", tr: "#08171a" },
+      { id: "indigo-galaxy", name: "Ngân Hà Chàm", tag: "Dark", light: false, bg: "#0a0d1f", s1: "#121730", s2: "#1b2142", s3: "#252c57", bd: "#333c70", tx: "#eef2ff", mt: "#9aa4d4", ac: "#6366f1", ac2: "#8b5cf6", tr: "#0c1024" },
+      { id: "mocha-espresso", name: "Cà Phê Mocha", tag: "Warm", light: false, bg: "#140f0c", s1: "#1f1713", s2: "#2b211b", s3: "#382b23", bd: "#4c3b30", tx: "#faf5f0", mt: "#bfa897", ac: "#d97706", ac2: "#f59e0b", tr: "#17110d" },
+      { id: "slate-carbon", name: "Carbon Tối Giản", tag: "Minimal", light: false, bg: "#0c0e12", s1: "#15181f", s2: "#1e232c", s3: "#282e3a", bd: "#373f4f", tx: "#f1f5f9", mt: "#94a3b8", ac: "#64748b", ac2: "#94a3b8", tr: "#0e1116" },
+      { id: "electric-lime", name: "Chanh Neon", tag: "Neon", light: false, bg: "#0b1207", s1: "#131e0d", s2: "#1c2b14", s3: "#26391c", bd: "#344f26", tx: "#f7fee7", mt: "#a7c48d", ac: "#84cc16", ac2: "#a3e635", tr: "#0e1609" },
+      { id: "violet-synth", name: "Synthwave 80s", tag: "Neon", light: false, bg: "#130820", s1: "#1e0f33", s2: "#2a1647", s3: "#381e5e", bd: "#4e2b82", tx: "#faf5ff", mt: "#bfa1de", ac: "#e879f9", ac2: "#38bdf8", tr: "#160a26" },
+      { id: "coral-reef", name: "San Hô Đêm", tag: "Dark", light: false, bg: "#160d10", s1: "#211419", s2: "#2e1c23", s3: "#3c252e", bd: "#52333f", tx: "#fff1f5", mt: "#c79ea9", ac: "#fb7185", ac2: "#fda4af", tr: "#1a0f13" },
+      { id: "arctic-cobalt", name: "Xanh Coban", tag: "Dark", light: false, bg: "#080f21", s1: "#101b36", s2: "#18274a", s3: "#213461", bd: "#2c447a", tx: "#eff6ff", mt: "#93aed6", ac: "#3b82f6", ac2: "#60a5fa", tr: "#0a1226" },
+      { id: "copper-bronze", name: "Đồng Cổ Điển", tag: "Warm", light: false, bg: "#150e0b", s1: "#211611", s2: "#2e1f18", s3: "#3d2920", bd: "#54392c", tx: "#fff7ed", mt: "#c9a593", ac: "#ea580c", ac2: "#fb923c", tr: "#18100c" },
+      { id: "mint-midnight", name: "Bạc Hà Đêm", tag: "Dark", light: false, bg: "#071512", s1: "#0e221d", s2: "#153029", s3: "#1d4037", bd: "#265448", tx: "#ecfdf5", mt: "#8fc2b5", ac: "#34d399", ac2: "#2dd4bf", tr: "#081915" },
+      { id: "aurora-borealis", name: "Cực Quang", tag: "Neon", light: false, bg: "#07121b", s1: "#0e1e2c", s2: "#162c3f", s3: "#1f3c54", bd: "#2a4f6e", tx: "#f0fdfa", mt: "#8fb7cc", ac: "#2dd4bf", ac2: "#818cf8", tr: "#091621" },
+      { id: "snow-light", name: "Sáng Tuyết Trắng", tag: "Light", light: true, bg: "#f4f6fb", s1: "#ffffff", s2: "#f1f5f9", s3: "#e2e8f0", bd: "#cbd5e1", tx: "#0f172a", mt: "#475569", ac: "#e11d48", ac2: "#fb7185", tr: "#e2e8f0" },
+      { id: "sky-daylight", name: "Bầu Trời Xanh", tag: "Light", light: true, bg: "#eef5fc", s1: "#ffffff", s2: "#e8f1fb", s3: "#d7e7f9", bd: "#bfd6f0", tx: "#0c1e36", mt: "#466282", ac: "#2563eb", ac2: "#0ea5e9", tr: "#d7e7f9" },
+      { id: "matcha-cream", name: "Trà Xanh Matcha", tag: "Light", light: true, bg: "#f0f7f2", s1: "#ffffff", s2: "#e6f2ea", s3: "#d5e9dc", bd: "#b8d9c4", tx: "#0c2417", mt: "#446954", ac: "#059669", ac2: "#10b981", tr: "#d5e9dc" },
+      { id: "lavender-mist", name: "Oải Hương Nhẹ", tag: "Light", light: true, bg: "#f5f2fc", s1: "#ffffff", s2: "#ede8fa", s3: "#e0d6f7", bd: "#cbbbe8", tx: "#1e1136", mt: "#5e4c80", ac: "#7c3aed", ac2: "#a855f7", tr: "#e0d6f7" },
+      { id: "peach-blossom", name: "Đào Phấn Pastel", tag: "Light", light: true, bg: "#fdf3f0", s1: "#ffffff", s2: "#fae8e3", s3: "#f5d7ce", bd: "#e8bfb3", tx: "#2e130c", mt: "#7a4e42", ac: "#ea580c", ac2: "#f43f5e", tr: "#f5d7ce" },
+      { id: "paper-sepia", name: "Giấy Ấm Sepia", tag: "Light", light: true, bg: "#f8f3ea", s1: "#fffcf5", s2: "#f3eadb", s3: "#e8dcc8", bd: "#d4c3a7", tx: "#291f12", mt: "#6b573e", ac: "#b45309", ac2: "#d97706", tr: "#e8dcc8" },
+    ];
+
+    function hexRgba(hex, a) {
+      const h = (hex || "#ff3b5c").replace("#", "");
+      return `rgba(${parseInt(h.slice(0,2),16)||255},${parseInt(h.slice(2,4),16)||59},${parseInt(h.slice(4,6),16)||92},${a})`;
+    }
+
+    function applyTheme(tid) {
+      const t = APP_THEMES.find(x => x.id === tid) || APP_THEMES[0];
+      const r = document.documentElement.style;
+      r.setProperty("--bg", t.bg); r.setProperty("--surface", t.s1); r.setProperty("--surface-2", t.s2);
+      r.setProperty("--surface-3", t.s3); r.setProperty("--border", t.bd); r.setProperty("--text", t.tx);
+      r.setProperty("--muted", t.mt); r.setProperty("--accent", t.ac);
+      r.setProperty("--accent-soft", hexRgba(t.ac, t.light ? 0.14 : 0.18));
+      r.setProperty("--brand-grad", `linear-gradient(135deg, ${t.ac}, ${t.ac2})`);
+      r.setProperty("--track-bg", t.tr);
+      document.body.classList.toggle("light-theme", Boolean(t.light));
+      localStorage.setItem("sms_theme_id", t.id);
+      document.querySelectorAll(".theme-card").forEach(c => c.classList.toggle("active", c.dataset.tid === t.id));
+      if (window.AndroidBridge && window.AndroidBridge.setSystemBarTheme) {
+        try { window.AndroidBridge.setSystemBarTheme(t.s1, Boolean(t.light)); } catch {}
+      }
+    }
+
+    window.pickTheme = (tid) => applyTheme(tid);
+
+    $("openThemeBtn").addEventListener("click", () => {
+      const cur = localStorage.getItem("sms_theme_id") || APP_THEMES[0].id;
+      $("themeGrid").innerHTML = APP_THEMES.map((t, i) => `
+        <button type="button" class="theme-card ${t.id === cur ? "active" : ""}" data-tid="${t.id}" onclick="pickTheme('${t.id}')">
+          <div class="theme-swatches">
+            <span class="theme-swatch" style="background:${t.bg};"></span>
+            <span class="theme-swatch" style="background:${t.s2};"></span>
+            <span class="theme-swatch" style="background:linear-gradient(135deg,${t.ac},${t.ac2});"></span>
+          </div>
+          <div class="theme-name">${i + 1}. ${esc(t.name)}</div>
+          <div class="theme-tag">${esc(t.tag)}</div>
+        </button>
+      `).join("");
+      $("themeModal").classList.add("open");
+    });
+    $("closeThemeBtn").addEventListener("click", () => $("themeModal").classList.remove("open"));
+    $("themeModal").addEventListener("click", (e) => { if (e.target === $("themeModal")) $("themeModal").classList.remove("open"); });
+
+    // ===== Continuous Offline MP3 Mini Player (Android) =====
+    const mp3PlayerState = { allTracks: [], queue: [], index: -1, shuffle: false, repeat: "all" };
+    const mp3Audio = $("mp3AudioEl");
+
+    async function ensureMp3TracksLoaded() {
+      if (mp3PlayerState.allTracks.length) return mp3PlayerState.allTracks;
+      try {
+        const r = await fetch(`/api/files?category=mp3&_t=${Date.now()}`, { cache: "no-store" });
+        const d = await r.json();
+        mp3PlayerState.allTracks = (d.files || []).filter(f => f.category === "mp3");
+      } catch {}
+      return mp3PlayerState.allTracks;
+    }
+
+    function updateMp3BarUi() {
+      const playing = !mp3Audio.paused && !mp3Audio.ended;
+      $("mp3PlayPauseBtn").textContent = playing ? "⏸" : "▶";
+      $("mp3Disc").classList.toggle("spinning", playing);
+      $("mp3ShuffleBtn").classList.toggle("active", mp3PlayerState.shuffle);
+      $("mp3RepeatBtn").textContent = mp3PlayerState.repeat === "one" ? "🔂" : "🔁";
+    }
+
+    function loadMp3AtIndex(idx) {
+      if (!mp3PlayerState.queue.length) return;
+      const len = mp3PlayerState.queue.length;
+      mp3PlayerState.index = ((idx % len) + len) % len;
+      const track = mp3PlayerState.queue[mp3PlayerState.index];
+      mp3Audio.src = `/api/files/mp3/${encPath(track.name)}`;
+      mp3Audio.play().catch(() => {});
+      $("mp3TrackTitle").textContent = track.display_name || track.name;
+      $("mp3TrackSub").textContent = `Bài ${mp3PlayerState.index + 1}/${len} • ${track.size || "MP3"}`;
+      $("mp3PlayerBar").classList.add("visible");
+      document.body.classList.add("has-mp3-player");
+      updateMp3BarUi();
+    }
+
+    async function playMp3TrackByName(name) {
+      const tracks = await ensureMp3TracksLoaded();
+      mp3PlayerState.queue = tracks.length ? [...tracks] : [{ name, display_name: name, size: "MP3" }];
+      let idx = mp3PlayerState.queue.findIndex(t => t.name === name);
+      if (idx < 0) { mp3PlayerState.queue.unshift({ name, display_name: name, size: "MP3" }); idx = 0; }
+      loadMp3AtIndex(idx);
+    }
+
+    async function playAllMp3Queue() {
+      mp3PlayerState.allTracks = [];
+      const tracks = await ensureMp3TracksLoaded();
+      if (!tracks.length) return;
+      mp3PlayerState.queue = [...tracks];
+      loadMp3AtIndex(mp3PlayerState.shuffle ? Math.floor(Math.random() * tracks.length) : 0);
+    }
+
+    function mp3Step(delta) {
+      if (!mp3PlayerState.queue.length) return;
+      if (mp3PlayerState.shuffle && mp3PlayerState.queue.length > 1) {
+        let next = mp3PlayerState.index;
+        while (next === mp3PlayerState.index) next = Math.floor(Math.random() * mp3PlayerState.queue.length);
+        loadMp3AtIndex(next);
+      } else {
+        loadMp3AtIndex(mp3PlayerState.index + delta);
+      }
+    }
+
+    $("playAllMp3Btn").addEventListener("click", playAllMp3Queue);
+    $("mp3PlayPauseBtn").addEventListener("click", () => { if (mp3Audio.paused) mp3Audio.play().catch(() => {}); else mp3Audio.pause(); });
+    $("mp3PrevBtn").addEventListener("click", () => mp3Step(-1));
+    $("mp3NextBtn").addEventListener("click", () => mp3Step(1));
+    $("mp3ShuffleBtn").addEventListener("click", () => { mp3PlayerState.shuffle = !mp3PlayerState.shuffle; updateMp3BarUi(); });
+    $("mp3RepeatBtn").addEventListener("click", () => { mp3PlayerState.repeat = mp3PlayerState.repeat === "all" ? "one" : "all"; updateMp3BarUi(); });
+    $("mp3CloseBtn").addEventListener("click", () => {
+      mp3Audio.pause(); mp3Audio.src = "";
+      $("mp3PlayerBar").classList.remove("visible");
+      document.body.classList.remove("has-mp3-player");
+    });
+    mp3Audio.addEventListener("play", updateMp3BarUi);
+    mp3Audio.addEventListener("pause", updateMp3BarUi);
+    mp3Audio.addEventListener("ended", () => {
+      if (mp3PlayerState.repeat === "one") { mp3Audio.currentTime = 0; mp3Audio.play().catch(() => {}); }
+      else mp3Step(1);
+    });
+    mp3Audio.addEventListener("timeupdate", () => {
+      const cur = mp3Audio.currentTime || 0;
+      const dur = Number.isFinite(mp3Audio.duration) ? mp3Audio.duration : 0;
+      $("mp3CurTime").textContent = fmtSec(cur);
+      $("mp3DurTime").textContent = fmtSec(dur);
+      $("mp3SeekBar").value = dur > 0 ? ((cur / dur) * 100).toFixed(1) : "0";
+    });
+    $("mp3SeekBar").addEventListener("input", () => {
+      const dur = Number.isFinite(mp3Audio.duration) ? mp3Audio.duration : 0;
+      if (dur > 0) mp3Audio.currentTime = (Number($("mp3SeekBar").value) / 100) * dur;
+    });
+
+    // Mobile UX polish bindings (clear URL button + collapsible advanced options)
+    $("urlInput").addEventListener("input", syncUrlClearBtn);
+    $("clearUrlBtn").addEventListener("click", () => {
+      $("urlInput").value = "";
+      syncUrlClearBtn();
+      highlightPlat(null);
+      showBanner("", "");
+      $("urlInput").focus();
+    });
+    $("pasteBtn").addEventListener("click", () => setTimeout(syncUrlClearBtn, 120));
+    $("advToggleBtn").addEventListener("click", () => {
+      const open = !$("advPanel").classList.contains("open");
+      $("advPanel").classList.toggle("open", open);
+      $("advToggleBtn").classList.toggle("open", open);
+    });
+    ["dlStartTime", "dlEndTime", "saveThumbOpt", "subtitleLangSelect"].forEach((id) => {
+      $(id).addEventListener("input", updateAdvSummary);
+      $(id).addEventListener("change", updateAdvSummary);
+    });
+    syncUrlClearBtn();
+    updateAdvSummary();
+
+    applyTheme(localStorage.getItem("sms_theme_id") || "crimson-night");
+    renderQuality();
+    checkHealth();
+    refreshJobs();
+    refreshFiles();
+  </script>
+</body>
+</html>
